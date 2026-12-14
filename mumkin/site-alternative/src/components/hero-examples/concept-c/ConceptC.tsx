@@ -31,7 +31,7 @@ export default function ConceptC() {
   const who = q.coaches.map((s) => getCoach(s)?.name).filter(Boolean).join(' and ');
   return (
     <section className="hc hc-c" data-theme="navy" aria-labelledby="hc-c-title">
-      <img className="hc-c-photo" src="/images/scenes/one-to-one.webp" alt="" />
+      <img className="hc-c-photo" src="/images/mumkin/umair-coaching.webp" alt="" />
       <div className="wrap hc-c-inner">
         <Tag name="C" idea="Lead with proof and a next step: a real client quote and the real next free call." />
         <h2 id="hc-c-title" className="hc-title">What’s next is possible.</h2>

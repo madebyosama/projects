@@ -32,7 +32,7 @@ export default function ForBusiness() {
             <p className="mk-cap" style={{ marginBlockStart: 12 }}>A short call to understand your goals. No cost.</p>
           </div>
           <div className="band-media">
-            <img src="/images/scenes/team-table.webp" alt="A leadership team working together around a table" />
+            <img src="/images/mumkin/nayyer-flipchart.webp" alt="Nayyer Abdul Rab writing money, culture and fear of change on a flipchart in a workshop" />
             <span className="tag">Better conversations. Stronger teams.</span>
           </div>
         </div>

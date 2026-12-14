@@ -27,7 +27,7 @@ export default function About() {
             <h1 className="mk-h display">We believe what’s next is possible.</h1>
             <p className="lead">“Mumkin” means “possible” in Urdu and Arabic. We’re a team of business and life coaches who help people and organisations get unstuck, find clarity and make steady progress on what matters to them.</p>
           </div>
-          <div className="band-media"><img src="/images/scenes/one-to-one.webp" alt="A coach and client in conversation" style={{ borderRadius: 'var(--radius-lg)' }} /></div>
+          <div className="band-media"><img src="/images/mumkin/umair-coaching.webp" alt="Muhammad Umair Akram in a coaching conversation with a client" style={{ borderRadius: 'var(--radius-lg)' }} /></div>
         </div>
       </section>
 

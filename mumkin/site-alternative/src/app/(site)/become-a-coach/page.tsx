@@ -21,7 +21,7 @@ export default function BecomeACoach() {
             <div className="btn-row"><a className="mk-btn" href="#apply">Apply to join <Icon name="arrow" className="mk-flip" /></a></div>
             <p className="mk-cap" style={{ marginBlockStart: 12 }}>About 10 minutes.</p>
           </div>
-          <div className="band-media"><img src="/images/scenes/learning.webp" alt="A professional preparing notes at a desk" style={{ borderRadius: 'var(--radius-lg)' }} /></div>
+          <div className="band-media"><img src="/images/mumkin/faisal-presenting.webp" alt="Faisal Yasin Khan presenting at a Mumkin event" style={{ borderRadius: 'var(--radius-lg)' }} /></div>
         </div>
       </section>
 

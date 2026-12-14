@@ -161,7 +161,7 @@ export default function Home() {
             <p className="mk-cap" style={{ marginBlockStart: 12 }}>A short call to understand your goals. No cost.</p>
           </div>
           <div className="band-media">
-            <img src="/images/scenes/team-workshop.webp" alt="A team in a workshop discussion" loading="lazy" />
+            <img src="/images/mumkin/nayyer-teaching.webp" alt="Nayyer Abdul Rab running a Leading by Coaching session for a team" loading="lazy" />
             <span className="tag">For the people behind the progress.</span>
           </div>
         </div>

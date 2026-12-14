@@ -26,12 +26,13 @@ export default function Match() {
   const [langs, setLangs] = useState<string[]>([]);
   const [gender, setGender] = useState<Answers['gender'] | 'none'>();
   const [warn, setWarn] = useState('');
+  const [forTeam, setForTeam] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   const setStep = (n: number) => { setWarn(''); go(n); };
   useEffect(() => { if (step) head.current?.focus(); }, [step]);
 
   const canGo = [true, true, picks.length > 0, !!role, !!meet, true, true][step];
-  const next = () => (canGo ? setStep(step + 1) : setWarn('Please choose an answer to continue.'));
+  const next = () => (step === 1 && forTeam ? router.push('/for-business#consultation') : canGo ? setStep(step + 1) : setWarn('Please choose an answer to continue.'));
   const out = step === 7 ? match(coaches, { picks, role, meet, langs, gender: gender === 'none' ? undefined : gender }) : null;
   const opt = (label: string, on: boolean, onClick: () => void, type: 'radio' | 'checkbox' = 'radio') => (
     <button key={label} type="button" className="mk-option" role={type} aria-checked={on} onClick={onClick}>
@@ -114,7 +115,7 @@ export default function Match() {
       {step === 2 && <p className="lead-sm">Choose up to 2.</p>}
       {step >= 5 && <p className="lead-sm">Optional.</p>}
       <div className="options" role={step === 2 || step === 5 ? 'group' : 'radiogroup'} aria-label={titles[step]}>
-        {step === 1 && <>{opt('Myself', true, () => {})}{opt('My team or organisation', false, () => router.push('/for-business#consultation'))}</>}
+        {step === 1 && <>{opt('Myself', !forTeam, () => setForTeam(false))}{opt('My team or organisation', forTeam, () => setForTeam(true))}</>}
         {step === 2 && Q2.map(([l, v]) => opt(l, picks.includes(v), () => {
           if (picks.includes(v)) setPicks(picks.filter((p) => p !== v));
           else if (picks.length >= 2) setWarn('Choose up to 2.');
@@ -125,6 +126,7 @@ export default function Match() {
         {step === 5 && ['English', 'Urdu', 'Arabic'].map((l) => opt(l, langs.includes(l), () => setLangs(langs.includes(l) ? langs.filter((x) => x !== l) : [...langs, l]), 'checkbox'))}
         {step === 6 && ([['No preference', 'none'], ['A woman', 'woman'], ['A man', 'man']] as const).map(([l, v]) => opt(l, gender === v, () => setGender(v)))}
       </div>
+      {step === 1 && forTeam && <p className="note"><Icon name="info" />Coaching for a team is planned with you directly. Continue to tell us about your organisation and we’ll get back to you.</p>}
       {step === 2 && picks.includes('wellbeing') && <p className="note"><Icon name="info" />Coaching isn’t a replacement for medical or mental health care. If you’re struggling to cope, please reach out to a doctor or a local helpline.</p>}
       {step === 4 && <p className="mk-cap" style={{ marginBlockStart: 12 }}>Times will show in Pakistan time (PKT).</p>}
       {warn && <p className="err" role="alert" style={{ color: 'var(--danger)', display: 'flex', gap: 6, alignItems: 'center', marginBlockStart: 12 }}><Icon name="info" size={16} />{warn}</p>}

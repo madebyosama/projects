@@ -12,7 +12,7 @@ const since = Math.min(...history.map((h) => Number(h.date.slice(0, 4))));
 export default function ConceptE() {
   return (
     <section className="hc-e" aria-labelledby="hc-e-title">
-      <VideoBg id="-KlHnfgeY0w" start={20} end={60} poster="/images/workshops/leading-by-coaching.webp" />
+      <VideoBg id="-KlHnfgeY0w" start={37} end={48} poster="/images/mumkin/hero-nayyer.webp" />
       <div className="hc-e-shade" />
       <div className="wrap hc-e-inner">
         <span className="hc-e-eyebrow">Coaching in Islamabad, Riyadh and online, since 2017</span>
