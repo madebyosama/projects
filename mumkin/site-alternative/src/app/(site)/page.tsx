@@ -9,6 +9,7 @@ import Video from '@/components/Video';
 import FlipIn from '@/components/FlipIn';
 import Shorts, { shortsFor } from '@/components/Shorts';
 import { site } from '@/content/site';
+import { takeTurns } from '@/lib/turns';
 import { AreaTile, ClosingBand, Cover, SectionHead } from '@/components/blocks';
 // Hero concepts A–D are saved in components/hero-examples and hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
@@ -32,7 +33,7 @@ async function HeroCoach() {
 }
 
 export default function Home() {
-  const featured = ['nayyer-abdul-rab', 'faisal-yasin-khan', 'muhammad-umair-akram', 'saad-haque'].map((s) => getCoach(s)!);
+  const featured = ['muhammad-umair-akram', 'saad-haque', 'faisal-yasin-khan', 'nayyer-abdul-rab'].map((s) => getCoach(s)!);
   const q = quotes[0];
   const jte = books[0];
 
@@ -124,7 +125,7 @@ export default function Home() {
           <SectionHead eyebrow="Watch and learn" title="See our coaches at work" text="Short talks and full workshops, free on the Mumkin YouTube channel."
             action={<a className="mk-btn secondary" href={site.social.find((s) => s.label === 'YouTube')?.href} target="_blank" rel="noopener noreferrer">More on YouTube<span className="sr-only"> (opens in a new tab)</span></a>} />
           <div className="video-grid">
-            {site.videos.slice(0, 3).map((v) => <Video key={v.id} {...v} by={v.coaches.map((s) => getCoach(s)?.name).filter(Boolean).join(' and ')} />)}
+            {takeTurns(site.videos, (v) => v.coaches[0]).slice(0, 3).map((v) => <Video key={v.id} {...v} by={v.coaches.map((s) => getCoach(s)?.name).filter(Boolean).join(' and ')} />)}
           </div>
           <h3 className="mk-h h3" style={{ marginBlock: '48px 20px' }}>In a minute</h3>
           <Shorts list={shortsFor(() => true)} />
@@ -161,7 +162,7 @@ export default function Home() {
             <p className="mk-cap" style={{ marginBlockStart: 12 }}>A short call to understand your goals. No cost.</p>
           </div>
           <div className="band-media">
-            <img src="/images/mumkin/nayyer-teaching.webp" alt="Nayyer Abdul Rab running a Leading by Coaching session for a team" loading="lazy" />
+            <img src="/images/mumkin/faisal-presenting.webp" alt="Faisal Yasin Khan presenting to a team" loading="lazy" />
             <span className="tag">For the people behind the progress.</span>
           </div>
         </div>
