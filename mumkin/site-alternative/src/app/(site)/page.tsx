@@ -6,6 +6,7 @@ import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import Video from '@/components/Video';
+import FlipIn from '@/components/FlipIn';
 import Shorts, { shortsFor } from '@/components/Shorts';
 import { site } from '@/content/site';
 import { AreaTile, ClosingBand, Cover, SectionHead } from '@/components/blocks';
@@ -21,11 +22,11 @@ async function HeroCoach() {
   return (
     <>
       <div className="mk-arch"><img src={hero.photo} alt={`${hero.name}, ${hero.headline.toLowerCase()}`} /></div>
-      <div className="floater">
+      <FlipIn className="floater">
         <b style={{ display: 'block', font: '700 15px/20px var(--font-heading)', color: 'var(--heading)' }}>{hero.name}</b>
         <span className="mk-muted">{hero.headline}{hero.city ? ` · ${hero.city}` : ''}</span>
         <div className="mk-next" style={{ marginTop: 6 }}><Icon name="calendar" /> Next free call: {hero.nextFree}</div>
-      </div>
+      </FlipIn>
     </>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Icon from './Icon';
 
 // YouTube video with Mumkin's own controls. Nothing loads from YouTube until someone presses play.
@@ -24,6 +25,17 @@ export const loadApi = () =>
     document.head.append(s);
   }));
 
+// Hover, focus or touch on a video: open the connections and fetch the player script before the click.
+let warmed = false;
+export function warmUp() {
+  if (warmed) return;
+  warmed = true;
+  for (const href of ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://www.google.com', 'https://i.ytimg.com']) {
+    const l = document.createElement('link'); l.rel = 'preconnect'; l.href = href; l.crossOrigin = ''; document.head.append(l);
+  }
+  loadApi();
+}
+
 let current: YTPlayer | null = null; // the one video allowed to play
 // Call when a player starts: pauses whichever one was playing before.
 export const claim = (p: YTPlayer) => { if (current && current !== p) current.pauseVideo(); current = p; };
@@ -43,28 +55,32 @@ export default function Video({ id, title, length, by, vertical }: { id: string;
   useEffect(() => () => { if (current === player.current) current = null; player.current?.destroy(); }, []);
   useEffect(() => {
     if (phase !== 'playing') return;
-    const t = setInterval(() => { const p = player.current; if (p) { setTime(p.getCurrentTime()); setDur(p.getDuration()); } }, 250);
+    const t = setInterval(() => { const p = player.current; if (p) { const s = p.getCurrentTime(); setTime(s); setDur(p.getDuration()); if (s > .5) setWarm(true); } }, 100);
     return () => clearInterval(t);
   }, [phase]);
 
-  const play = async () => {
-    if (player.current) { player.current.playVideo(); return; }
-    setPhase('loading');
-    const YT = await loadApi();
-    const el = document.createElement('div');
-    host.current!.append(el);
-    player.current = new YT.Player(el, {
-      host: 'https://www.youtube-nocookie.com', videoId: id,
-      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, modestbranding: 1 },
-      events: {
-        onReady: (e: { target: YTPlayer }) => e.target.playVideo(),
-        onStateChange: (e: { data: number; target: YTPlayer }) => {
-          if (e.data === 1) { claim(e.target); setPhase('playing'); setTimeout(() => setWarm(true), 1200); }
-          else if (e.data === 2) setPhase('paused');
-          else if (e.data === 0) { setPhase('ended'); setTime(0); }
+  // Build the player hidden under the poster as soon as someone shows intent (hover, focus, touch), so the click only has to press play.
+  const ready = useRef<Promise<YTPlayer> | null>(null);
+  const prepare = () =>
+    (ready.current ??= (warmUp(), loadApi()).then((YT) => new Promise<YTPlayer>((resolve) => {
+      const el = document.createElement('div');
+      host.current!.append(el);
+      player.current = new YT.Player(el, {
+        host: 'https://www.youtube-nocookie.com', videoId: id,
+        playerVars: { controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, modestbranding: 1 },
+        events: {
+          onReady: (e: { target: YTPlayer }) => resolve(e.target),
+          onStateChange: (e: { data: number; target: YTPlayer }) => {
+            if (e.data === 1) { claim(e.target); setPhase('playing'); }
+            else if (e.data === 2) setPhase('paused');
+            else if (e.data === 0) { setPhase('ended'); setTime(0); }
+          },
         },
-      },
-    });
+      });
+    })));
+  const play = async () => {
+    setPhase((p) => (p === 'idle' ? 'loading' : p));
+    (await prepare()).playVideo();
   };
   const toggle = () => (phase === 'playing' ? player.current?.pauseVideo() : play());
   const seek = (s: number) => { player.current?.seekTo(s, true); setTime(s); };
@@ -76,8 +92,9 @@ export default function Video({ id, title, length, by, vertical }: { id: string;
     <figure className={`video${vertical ? ' vertical' : ''}`}>
       <div className="frame" ref={box} data-phase={phase}>
         <div className="yt" ref={host} aria-hidden="true" />
-        {(phase !== 'playing' || !warm) && <img className="poster" src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oardefault' : 'hqdefault'}.jpg`} alt="" loading="lazy" />}
-        <button type="button" className="hit" onClick={toggle} aria-label={`${phase === 'playing' ? 'Pause' : 'Play'} video: ${title}${length ? ` (${length})` : ''}`}>
+        {(phase !== 'playing' || !warm) && <Image className="poster" src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oardefault' : 'hqdefault'}.jpg`} alt="" fill quality={70}
+          sizes={vertical ? '(max-width: 600px) 45vw, 220px' : '(max-width: 860px) 100vw, 560px'} />}
+        <button type="button" className="hit" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} onTouchStart={prepare} aria-label={`${phase === 'playing' ? 'Pause' : 'Play'} video: ${title}${length ? ` (${length})` : ''}`}>
           {(phase !== 'playing' || !warm) && <span className="play">{phase === 'loading' || (phase === 'playing' && !warm) ? <span className="spin" /> : <Icon name="play" />}</span>}
         </button>
         {!started && length && <span className="len">{length}</span>}

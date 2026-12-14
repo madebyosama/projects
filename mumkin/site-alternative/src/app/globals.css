@@ -496,3 +496,7 @@ a.mk-chip { text-decoration: none; }
 .author-creds li { display: flex; gap: 8px; align-items: flex-start; }
 .author-creds .mk-icon { color: var(--brand); flex: none; inline-size: 18px; block-size: 18px; margin-block-start: 2px; }
 @media (max-width: 860px) { .author-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } .author-photo { max-inline-size: 320px; } .author-creds { grid-template-columns: minmax(0, 1fr); } }
+
+/* grid children may shrink below their content (a sideways-scrolling Shorts row must not widen the column) */
+.profile-body > *, .split > *, .product > *, .author-grid > * { min-inline-size: 0; }
+.mk-book { max-inline-size: 100%; }
