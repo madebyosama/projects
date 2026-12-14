@@ -1,4 +1,4 @@
-// The /admin editor's core. The form is built from the JSON content itself: no schema to keep in step.
+// The /app editor's core. The form is built from the JSON content itself: no schema to keep in step.
 // No imports, so `node --test` can run the self-check.
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type Node = { opt?: boolean; nul?: boolean } & (

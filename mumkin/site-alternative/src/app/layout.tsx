@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${head.variable} ${text.variable} ${notch.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
-        <div className="preview-bar" role="note">Preview: sample times and prices. Nothing is booked or sent.</div>
+        <div className="preview-bar" role="note">Preview: sample prices and bank details. Do not send money.</div>
         <Header />
         <main id="main">{children}</main>
         <Footer />

@@ -24,7 +24,7 @@ export type Coach = {
   inMatching: boolean;
 };
 
-// Edited in /admin. Muhammad Abdul Rab stays out of Find my match (inMatching false) until his areas are confirmed.
+// Edited in /app. Muhammad Abdul Rab stays out of Find my match (inMatching false) until his areas are confirmed.
 export const coaches = data as Coach[];
 
 export const getCoach = (slug: string) => coaches.find((c) => c.slug === slug);

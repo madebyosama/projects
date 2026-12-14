@@ -1,12 +1,30 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { coaches, getCoach, coachesIn } from '@/content/coaches';
 import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import { AreaTile, ClosingBand, SectionHead } from '@/components/blocks';
 
+// A different coach (with a photo) on each page load; the rest of the page stays prerendered.
+const pickHero = () => { const withPhoto = coaches.filter((c) => c.photo); return withPhoto[Math.floor(Math.random() * withPhoto.length)]; };
+async function HeroCoach() {
+  await connection();
+  const hero = pickHero();
+  return (
+    <>
+      <div className="mk-arch"><img src={hero.photo} alt={`${hero.name}, ${hero.headline.toLowerCase()}`} /></div>
+      <div className="floater">
+        <b style={{ display: 'block', font: '700 15px/20px var(--font-heading)', color: 'var(--heading)' }}>{hero.name}</b>
+        <span className="mk-muted">{hero.headline}{hero.city ? ` · ${hero.city}` : ''}</span>
+        <div className="mk-next" style={{ marginTop: 6 }}><Icon name="calendar" /> Next free call: {hero.nextFree}</div>
+      </div>
+    </>
+  );
+}
+
 export default function Home() {
-  const hero = getCoach('nayyer-abdul-rab')!;
   const featured = ['nayyer-abdul-rab', 'faisal-yasin-khan', 'muhammad-umair-akram', 'saad-haque'].map((s) => getCoach(s)!);
   const q = quotes[0];
   const jte = books[0];
@@ -32,12 +50,7 @@ export default function Home() {
               </div>
             </div>
             <div className="visual">
-              <div className="mk-arch"><img src={hero.photo} alt={`${hero.name}, executive and leadership coach`} /></div>
-              <div className="floater">
-                <b style={{ display: 'block', font: '700 15px/20px var(--font-heading)', color: 'var(--heading)' }}>{hero.name}</b>
-                <span className="mk-muted">Executive &amp; leadership · {hero.city}</span>
-                <div className="mk-next" style={{ marginTop: 6 }}><Icon name="calendar" /> Next free call: {hero.nextFree}</div>
-              </div>
+              <Suspense fallback={<div className="mk-arch" />}><HeroCoach /></Suspense>
             </div>
           </div>
         </div>

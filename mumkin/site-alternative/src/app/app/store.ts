@@ -1,4 +1,4 @@
-// Server-only helpers for /admin: the content files, field choices and labels, and the password check.
+// Server-only helpers for /app: the content files, field choices and labels, and the password check.
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { createHash, timingSafeEqual } from 'node:crypto';

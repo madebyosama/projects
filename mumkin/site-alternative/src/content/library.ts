@@ -1,4 +1,4 @@
-// Mirrors the planned Payload `books`, `courses` and `testimonials` collections. Edited in /admin.
+// Mirrors the planned Payload `books`, `courses` and `testimonials` collections. Edited in /app.
 import booksData from './data/books.json' with { type: 'json' };
 import coursesData from './data/courses.json' with { type: 'json' };
 import quotesData from './data/quotes.json' with { type: 'json' };
