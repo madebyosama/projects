@@ -92,7 +92,7 @@ export default function Video({ id, title, length, by, vertical }: { id: string;
     <figure className={`video${vertical ? ' vertical' : ''}`}>
       <div className="frame" ref={box} data-phase={phase}>
         <div className="yt" ref={host} aria-hidden="true" />
-        {(phase !== 'playing' || !warm) && <Image className="poster" src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oardefault' : 'hqdefault'}.jpg`} alt="" fill quality={70}
+        {(phase !== 'playing' || !warm) && <Image className="poster" src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oardefault' : 'hqdefault'}.jpg`} alt="" fill
           sizes={vertical ? '(max-width: 600px) 45vw, 220px' : '(max-width: 860px) 100vw, 560px'} />}
         <button type="button" className="hit" onClick={toggle} onPointerEnter={prepare} onFocus={prepare} onTouchStart={prepare} aria-label={`${phase === 'playing' ? 'Pause' : 'Play'} video: ${title}${length ? ` (${length})` : ''}`}>
           {(phase !== 'playing' || !warm) && <span className="play">{phase === 'loading' || (phase === 'playing' && !warm) ? <span className="spin" /> : <Icon name="play" />}</span>}

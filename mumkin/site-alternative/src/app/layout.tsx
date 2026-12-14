@@ -5,9 +5,10 @@ import '@/styles/components.css';
 import './globals.css';
 import '@/styles/motion.css';
 
-const head = Stack_Sans_Headline({ weight: ['700'], subsets: ['latin'], variable: '--ff-head' });
-const text = Stack_Sans_Text({ weight: ['400', '600'], subsets: ['latin'], variable: '--ff-text' });
-const notch = Stack_Sans_Notch({ weight: ['700'], subsets: ['latin'], variable: '--ff-notch' });
+// No size-matched fallback: Next has no metrics for Stack Sans (it would skip it anyway, with a build warning).
+const head = Stack_Sans_Headline({ weight: ['700'], subsets: ['latin'], variable: '--ff-head', adjustFontFallback: false });
+const text = Stack_Sans_Text({ weight: ['400', '600'], subsets: ['latin'], variable: '--ff-text', adjustFontFallback: false });
+const notch = Stack_Sans_Notch({ weight: ['700'], subsets: ['latin'], variable: '--ff-notch', adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: { default: 'Mumkin | Find a Coach in Pakistan, Saudi Arabia & Online', template: '%s | Mumkin Coaching' },
