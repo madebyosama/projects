@@ -383,3 +383,21 @@ a.mk-chip { text-decoration: none; }
 .mk-footer .social a { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); color: #fff; transition: background .15s, color .15s, border-color .15s; }
 .mk-footer .social a:hover { background: #fff; border-color: #fff; color: var(--brand); text-decoration: none; }
 .mk-footer .social .mk-icon { inline-size: 20px; block-size: 20px; }
+
+/* coach videos: thumbnail until played */
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.video-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .video-grid, .video-grid.two { grid-template-columns: minmax(0, 1fr); } }
+.video { margin: 0; }
+.video .frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg, 16px); overflow: hidden; background: var(--brand-deep); }
+.video iframe, .video button, .video img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+.video button { padding: 0; cursor: pointer; background: none; }
+.video img { object-fit: cover; transition: transform .3s; }
+.video button:hover img { transform: scale(1.03); }
+.video .play { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; place-items: center; inline-size: 64px; block-size: 64px; border-radius: 50%; background: #fff; color: var(--brand); box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: background .15s, color .15s; }
+.video .play .mk-icon { inline-size: 26px; block-size: 26px; fill: currentColor; margin-inline-start: 3px; }
+.video button:hover .play, .video button:focus-visible .play { background: var(--brand); color: #fff; }
+.video .len { position: absolute; inset: auto 10px 10px auto; padding: 2px 8px; border-radius: 6px; background: rgba(4,20,48,.8); color: #fff; font: 600 12px/18px var(--font-body); }
+.video figcaption { display: grid; gap: 2px; margin-block-start: 12px; }
+.video figcaption b { font: 700 16px/22px var(--font-heading); color: var(--heading); }
+.video figcaption span { color: var(--muted, #5b6b82); font-size: 14px; }

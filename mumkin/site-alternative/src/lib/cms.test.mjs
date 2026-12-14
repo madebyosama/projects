@@ -30,6 +30,7 @@ test('every coach and the site settings survive a round trip unchanged', () => {
     assert.deepEqual(parse(item, '', fd, all), c);
   }
   const s = shapeOf([site]); const fd = new FormData(); fill(s, '', site, fd);
+  site.videos.forEach((v, i) => fd.set(`videos.${i}.coaches`, v.coaches.join('\n'))); // site has no choices, so lists are textareas
   assert.deepEqual(parse(s, '', fd, {}), site);
 });
 

@@ -131,5 +131,48 @@
         }
       ]
     }
+  ],
+  "videos": [
+    {
+      "id": "AOLTgqxOPvw",
+      "title": "The time quadrant, explained",
+      "length": "5 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "2A04fn0Sfig",
+      "title": "Dealing with anger and parenting without guilt",
+      "length": "48 min",
+      "coaches": [
+        "hina-farhan",
+        "zoia-asif"
+      ]
+    },
+    {
+      "id": "Hc8-q-kVSdc",
+      "title": "Stress management strategies",
+      "length": "57 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "ESn8fftxWqQ",
+      "title": "Small habits lead to big change",
+      "length": "4 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "Grbrnb-8XIQ",
+      "title": "How procrastination holds women back, and what to do about it",
+      "length": "53 min",
+      "coaches": [
+        "zoia-asif"
+      ]
+    }
   ]
 }

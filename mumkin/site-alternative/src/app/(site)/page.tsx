@@ -5,6 +5,8 @@ import { coaches, getCoach, coachesIn } from '@/content/coaches';
 import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
+import Video from '@/components/Video';
+import { site } from '@/content/site';
 import { AreaTile, ClosingBand, SectionHead } from '@/components/blocks';
 // Hero concepts A–C are hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
@@ -116,6 +118,16 @@ export default function Home() {
       </section>
 
       <section className="section sky">
+        <div className="wrap">
+          <SectionHead eyebrow="Watch and learn" title="See our coaches at work" text="Short talks and full workshops, free on the Mumkin YouTube channel."
+            action={<a className="mk-btn secondary" href={site.social.find((s) => s.label === 'YouTube')?.href} target="_blank" rel="noopener noreferrer">More on YouTube<span className="sr-only"> (opens in a new tab)</span></a>} />
+          <div className="video-grid">
+            {site.videos.slice(0, 3).map((v) => <Video key={v.id} {...v} by={v.coaches.map((s) => getCoach(s)?.name).filter(Boolean).join(' and ')} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap">
           <SectionHead eyebrow="A simple path forward" title="From first question to real progress" />
           <ol className="how">
