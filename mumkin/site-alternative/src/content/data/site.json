@@ -1,0 +1,117 @@
+{
+  "name": "Mumkin",
+  "tagline": "What’s next is possible",
+  "footerLine": "Coaching for people and organisations in Pakistan, Saudi Arabia and online. What’s next is possible.",
+  "email": "info@mumkin.co",
+  "phone": "+92 333 5153102",
+  "offices": [
+    {
+      "city": "Islamabad",
+      "address": "#13, Ground Floor, The Jinnah Center, Jinnah Garden 1"
+    },
+    {
+      "city": "Riyadh",
+      "address": "Coaches based in Riyadh"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Coaches",
+      "href": "/coaches"
+    },
+    {
+      "label": "Coaching areas",
+      "href": "/coaching"
+    },
+    {
+      "label": "For Business",
+      "href": "/for-business"
+    },
+    {
+      "label": "Courses",
+      "href": "/courses"
+    },
+    {
+      "label": "Books",
+      "href": "/books"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": [
+    {
+      "title": "Coaching",
+      "links": [
+        {
+          "label": "Find a coach",
+          "href": "/coaches"
+        },
+        {
+          "label": "Find my match",
+          "href": "/match"
+        },
+        {
+          "label": "Coaching areas",
+          "href": "/coaching"
+        },
+        {
+          "label": "Stories",
+          "href": "/stories"
+        }
+      ]
+    },
+    {
+      "title": "Organisations",
+      "links": [
+        {
+          "label": "For Business",
+          "href": "/for-business"
+        },
+        {
+          "label": "Request a consultation",
+          "href": "/for-business#consultation"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        {
+          "label": "Courses",
+          "href": "/courses"
+        },
+        {
+          "label": "Books",
+          "href": "/books"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ]
+    },
+    {
+      "title": "Mumkin",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Become a coach",
+          "href": "/become-a-coach"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ]
+    }
+  ]
+}

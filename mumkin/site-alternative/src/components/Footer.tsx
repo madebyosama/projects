@@ -16,7 +16,7 @@ export default function Footer() {
           {site.footer.map((col) => (
             <div key={col.title}>
               <h6>{col.title}</h6>
-              {col.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+              {col.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
             </div>
           ))}
         </div>

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "leading-by-coaching",
+    "title": "Leading by Coaching",
+    "heading": "Stop fixing. Start coaching your team.",
+    "art": "lead",
+    "area": "leadership",
+    "forWho": "Managers, team leaders and leadership teams, mentors, teachers, L&D professionals and new coaches.",
+    "learn": [
+      "What coaching is and isn’t",
+      "Core coaching skills and powerful questions",
+      "Well-known coaching models",
+      "Quick and one-to-one coaching conversations",
+      "Action plans and accountability",
+      "Development plans",
+      "Feedforward and effective feedback",
+      "Supervised practice"
+    ],
+    "changes": [
+      "Better engagement and performance in your team",
+      "Coaching becomes part of how you lead",
+      "Your team thinks for itself with more confidence"
+    ],
+    "format": [
+      "8 hours, live online",
+      "2-hour sessions on 4 Saturdays",
+      "Mumkin certificate of completion"
+    ]
+  },
+  {
+    "slug": "empower-yourself-to-succeed",
+    "title": "Empower Yourself to Succeed",
+    "heading": "Know what you want, and build the habits to get it.",
+    "art": "empower",
+    "area": "mindset",
+    "forWho": "Anyone who wants to move past obstacles and succeed in personal or professional life, including business owners and leaders.",
+    "learn": [
+      "Purpose, goals and vision",
+      "Time management and priorities",
+      "Structured thinking",
+      "Building good habits and dropping bad ones"
+    ],
+    "learn2": {
+      "title": "With others",
+      "items": [
+        "Communication and listening",
+        "Credibility and trust",
+        "Influence and assertive language",
+        "Overcoming resistance"
+      ]
+    },
+    "format": [
+      "4 weeks, one 2-hour live session every Saturday",
+      "Lessons, reference material and a certificate",
+      "Offered twice a year"
+    ],
+    "facilitator": "nayyer-abdul-rab"
+  },
+  {
+    "slug": "intelligent-parenting",
+    "title": "Intelligent Parenting",
+    "heading": "Lead your family with calm, not control.",
+    "art": "parent",
+    "area": "parenting",
+    "forWho": "Parents who want to raise responsible, accountable and emotionally intelligent children.",
+    "learn": [
+      "Moving from reacting to leading",
+      "Influence and connection instead of command and control",
+      "Raising children who take ownership",
+      "Avoiding the rescuer trap",
+      "Boundaries without losing connection",
+      "Less digital distraction",
+      "Feedforward instead of criticism",
+      "Your family’s parenting vision"
+    ],
+    "format": [
+      "4 weeks, every Saturday",
+      "8 to 10 am Saudi time (10 am to 12 pm Pakistan time)",
+      "Reading and tasks between sessions, e-certificate"
+    ]
+  }
+]
