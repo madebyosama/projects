@@ -1,0 +1,14 @@
+/* Shared by the section examples on /sections */
+.sx-group { border-block-start: 6px solid var(--brand); }
+.sx-group-head { background: var(--surface-mist); padding-block: var(--space-10); }
+.sx-group-head h2 { font: 700 32px/38px var(--font-heading); color: var(--heading); margin: var(--space-2) 0 var(--space-3); }
+.sx-group-head p { margin: 0; color: var(--ink-muted); max-inline-size: 75ch; }
+.sx-group-head p + p { margin-block-start: var(--space-2); }
+.sx-variant { border-block-end: 3px dashed var(--line-strong); }
+.sx-tag { display: grid; gap: 4px; inline-size: fit-content; max-inline-size: 80ch; margin: 0 0 var(--space-8); padding: 10px 14px; border-radius: var(--radius-md); background: var(--clay-soft); color: var(--clay-text); font-size: 14px; line-height: 20px; }
+.sx-tag b { font: 800 18px/22px var(--font-heading); }
+.sx-tag small { font-size: 13px; opacity: .9; }
+.sx-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: var(--space-6); padding: 0; list-style: none; }
+.sx-toc a { display: inline-block; padding: 6px 12px; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--line); color: var(--brand); font-weight: 600; font-size: 14px; text-decoration: none; }
+.sx-toc a:hover { border-color: var(--brand); }
+[data-theme="navy"] .sx-tag { background: #fbeadf; color: #9a440c; }

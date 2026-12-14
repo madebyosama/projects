@@ -1,0 +1,16 @@
+/* 5.1 shorts beside copy */
+.sx5-a { display: grid; grid-template-columns: 4fr 8fr; gap: var(--space-12); align-items: center; }
+.sx5-a > * { min-inline-size: 0; }
+@media (max-width: 1023px) { .sx5-a { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } }
+
+/* 5.2 one big video + playlist */
+.sx5-b { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.sx5-b-list { display: grid; gap: var(--space-5); }
+.sx5-b-list .video .frame { border-radius: var(--radius-md); }
+@media (max-width: 860px) { .sx5-b { grid-template-columns: minmax(0, 1fr); } .sx5-b-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+
+/* 5.3 by topic */
+.sx5-c { margin-block-start: var(--space-8); }
+.sx5-c-sum { display: inline-flex; gap: var(--space-3); align-items: center; }
+.sx5-c-sum .mk-icon { color: var(--accent); }
+.sx5-c-body { display: grid; gap: var(--space-5); padding-block-end: var(--space-8); min-inline-size: 0; }

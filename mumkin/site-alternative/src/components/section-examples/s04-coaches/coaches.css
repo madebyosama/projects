@@ -1,0 +1,40 @@
+/* 4.1 arch portrait carousel */
+.sx4-a { --card: min(280px, 78vw); --arrow-y: 30%; }
+.sx4-a-card { display: grid; gap: var(--space-2); align-content: start; }
+.sx4-a-card .ph { display: block; aspect-ratio: 4/5; border-radius: var(--radius-arch) var(--radius-arch) var(--radius-xs) var(--radius-xs); overflow: hidden; background: linear-gradient(160deg, #13539b, var(--brand)); margin-block-end: var(--space-2); }
+.sx4-a-card .ph > * { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .3s; }
+.sx4-a-card .ph .mk-mono { display: grid; place-items: center; font-size: 64px; color: #fff; }
+.sx4-a-card:hover .ph img { transform: scale(1.03); }
+.sx4-a-card .area { font: 700 11px/16px var(--font-notch); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.sx4-a-card h3 { font: var(--text-h4); margin: 0; }
+.sx4-a-card h3 a { color: var(--heading); text-decoration: none; }
+.sx4-a-card h3 a:hover { text-decoration: underline; }
+.sx4-a-card p { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.sx4-a-card .mk-btn { margin-block-start: var(--space-2); justify-self: start; }
+
+/* 4.2 looping strip */
+.sx4-b { overflow: hidden; text-align: center; }
+.sx4-b h2 { margin-inline: auto; max-inline-size: 16ch; }
+.sx4-b-strip { display: flex; inline-size: max-content; margin-block-start: var(--space-12); animation: sx4-loop 60s linear infinite; }
+.sx4-b-strip:hover, .sx4-b-strip:focus-within { animation-play-state: paused; }
+@keyframes sx4-loop { to { transform: translateX(-50%); } }
+.sx4-b-row { list-style: none; display: flex; gap: var(--space-5); padding: 0 var(--space-5) 0 0; margin: 0; }
+.sx4-b-row a { display: grid; gap: var(--space-3); inline-size: 200px; text-align: start; text-decoration: none; }
+.sx4-b-row img, .sx4-b-row .mk-mono { inline-size: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-md); background: linear-gradient(160deg, #13539b, var(--brand)); display: grid; place-items: center; color: #fff; font-size: 48px; }
+.sx4-b-row b { display: block; font: 700 15px/20px var(--font-heading); color: var(--heading); }
+.sx4-b-row small { display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.sx4-b-row a:hover b { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .sx4-b-strip { animation: none; inline-size: auto; overflow-x: auto; } .sx4-b-row[aria-hidden] { display: none; } }
+
+/* 4.3 index list */
+.sx4-c { list-style: none; padding: 0; border-block-start: 1px solid var(--line); }
+.sx4-c li { display: grid; grid-template-columns: 64px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--space-6); align-items: center; padding-block: var(--space-5); border-block-end: 1px solid var(--line); }
+.sx4-c .av { inline-size: 64px; block-size: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: linear-gradient(160deg, #13539b, var(--brand)); font-size: 20px; }
+.sx4-c h3 { font: var(--text-h4); margin: 0; }
+.sx4-c h3 a { color: var(--heading); text-decoration: none; }
+.sx4-c h3 a:hover { text-decoration: underline; }
+.sx4-c .who span { font-size: 14px; color: var(--ink-muted); }
+.sx4-c p { margin: 0; color: var(--ink); font-size: 15px; line-height: 23px; }
+.sx4-c .act { display: grid; gap: 4px; justify-items: end; text-align: end; }
+.sx4-c .act .mk-next { margin: 0; }
+@media (max-width: 1023px) { .sx4-c li { grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-2) var(--space-4); } .sx4-c .av { inline-size: 56px; block-size: 56px; } .sx4-c p, .sx4-c .act { grid-column: 2; } .sx4-c .act { justify-items: start; text-align: start; } }

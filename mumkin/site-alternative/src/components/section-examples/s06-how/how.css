@@ -1,0 +1,29 @@
+/* 6.1 steps with meta + photo */
+.sx6-a { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-16); align-items: center; }
+.sx6-a-list { list-style: none; padding: 0; margin: var(--space-8) 0 0; counter-reset: sx6; display: grid; gap: var(--space-5); }
+.sx6-a-list li { counter-increment: sx6; display: grid; grid-template-columns: 48px 1fr; gap: 2px var(--space-4); }
+.sx6-a-list li::before { content: counter(sx6); grid-row: 1 / 4; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--surface-sky); color: var(--brand); font: 700 18px/1 var(--font-heading); }
+.sx6-a-list h3 { font: var(--text-h4); color: var(--heading); margin: 0; }
+.sx6-a-list p { margin: 0; color: var(--ink-muted); }
+.sx6-a-list span { font: 700 11px/16px var(--font-notch); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-block-start: 4px; }
+.sx6-a-img { inline-size: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-arch) var(--radius-arch) var(--radius-sm) var(--radius-sm); }
+@media (max-width: 1023px) { .sx6-a { grid-template-columns: 1fr; gap: var(--space-10); } .sx6-a-img { max-inline-size: 420px; aspect-ratio: 4/3; } }
+
+/* 6.2 timeline accordion */
+.sx6-b { margin-block-start: var(--space-8); border-block-start: 1px solid var(--line-strong); }
+.sx6-b details { border-block-end: 1px solid var(--line-strong); }
+.sx6-b summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-5); font: 700 clamp(22px, 3vw, 30px)/1.2 var(--font-heading); color: var(--heading); }
+.sx6-b summary::-webkit-details-marker { display: none; }
+.sx6-b .n { font-size: 15px; color: var(--accent-text); min-inline-size: 28px; }
+.sx6-b summary .mk-icon { margin-inline-start: auto; color: var(--accent); transition: transform .2s; }
+.sx6-b details[open] summary .mk-icon { transform: rotate(45deg); }
+.sx6-b details p { margin: 0 0 var(--space-6); padding-inline-start: calc(28px + var(--space-5)); font: var(--text-body-lg); color: var(--ink); max-inline-size: 60ch; }
+@media (prefers-reduced-motion: reduce) { .sx6-b summary .mk-icon { transition: none; } }
+
+/* 6.3 three big words */
+.sx6-c { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); text-align: center; }
+.sx6-c li { display: grid; gap: var(--space-2); }
+.sx6-c b { font: 700 clamp(48px, 7vw, 88px)/1 var(--font-heading); letter-spacing: -.04em; color: var(--heading); }
+.sx6-c li + li b { color: var(--accent); }
+.sx6-c span { font: var(--text-body-lg); color: var(--ink-muted); }
+@media (max-width: 599px) { .sx6-c { grid-template-columns: 1fr; gap: var(--space-6); } }

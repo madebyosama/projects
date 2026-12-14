@@ -1,0 +1,28 @@
+/* 8.1 big quote + named coaches */
+.sx8-a { margin: 0; }
+.sx8-a blockquote { max-inline-size: 24ch; }
+.sx8-a blockquote { margin: 0; font: 700 clamp(32px, 5vw, 60px)/1.1 var(--font-heading); letter-spacing: -.03em; color: var(--heading); }
+.sx8-a blockquote::before { content: "“"; display: block; font-size: 1.6em; line-height: .8; color: var(--accent); }
+.sx8-a figcaption { margin-block-start: var(--space-6); color: var(--ink-muted); }
+.sx8-a figcaption b { color: var(--ink); }
+.sx8-a-coaches { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: var(--space-5); margin-block-start: var(--space-10); }
+.sx8-a-coach { display: flex; gap: var(--space-4); align-items: center; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+.sx8-a-coach:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
+.sx8-a-coach img { inline-size: 72px; block-size: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; flex: none; }
+.sx8-a-coach > span { display: grid; gap: 2px; }
+.sx8-a-coach b { font: 700 16px/22px var(--font-heading); color: var(--heading); }
+.sx8-a-coach small { color: var(--ink-muted); font-size: 14px; }
+@media (max-width: 679px) { .sx8-a-coaches { grid-template-columns: 1fr; } }
+
+/* 8.2 quote + talk */
+.sx8-b { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-12); align-items: center; }
+.sx8-b-q { margin: var(--space-3) 0 var(--space-3); font: 700 clamp(26px, 3.4vw, 38px)/1.2 var(--font-heading); color: var(--heading); letter-spacing: -.02em; }
+@media (max-width: 1023px) { .sx8-b { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } }
+
+/* 8.3 invitation */
+.sx8-c { display: grid; justify-items: center; text-align: center; }
+.sx8-c-q { margin: var(--space-8) 0; max-inline-size: 40ch; }
+.sx8-c-q blockquote { margin: 0; font: italic 400 22px/32px var(--font-body); color: var(--ink); }
+.sx8-c-q figcaption { margin-block-start: var(--space-3); color: var(--ink-muted); font-size: 15px; }
+.sx8-c-ask { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-4) var(--space-6); padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg); background: var(--surface-sky); }
+.sx8-c-ask p { margin: 0; }

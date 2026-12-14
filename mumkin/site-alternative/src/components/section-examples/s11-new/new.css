@@ -1,0 +1,32 @@
+/* 11.1 FAQ with sticky contact box */
+.sx11 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-16); align-items: start; }
+.sx11-side { position: sticky; inset-block-start: 96px; }
+.sx11-side h2 { margin-block-end: var(--space-6); }
+.sx11-box { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-sky); }
+.sx11-box b { font: var(--text-h4); color: var(--heading); }
+.sx11-box p { margin: 0; color: var(--ink-muted); }
+.sx11-box .mk-btn { margin-block-start: var(--space-2); }
+.sx11 .faq details:first-child summary { padding-block-start: 0; }
+@media (max-width: 1023px) { .sx11 { grid-template-columns: 1fr; gap: var(--space-8); } .sx11-side { position: static; } }
+
+/* 12.1 free first call promise */
+.sx12 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
+.sx12 h2 { margin-block-start: var(--space-3); }
+.sx12-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+.sx12-steps li { display: flex; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-1); }
+.sx12-steps .ic { flex: none; inline-size: 48px; block-size: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sky); color: var(--accent-text); }
+.sx12-steps b { font: var(--text-h4); color: var(--heading); }
+.sx12-steps p { margin: 4px 0 0; color: var(--ink-muted); }
+@media (max-width: 1023px) { .sx12 { grid-template-columns: 1fr; gap: var(--space-10); } }
+@media (max-width: 479px) { .sx12-steps li { padding: var(--space-4); } }
+
+/* 13.1 comparison table */
+.sx13-wrap { overflow-x: auto; margin-block-start: var(--space-8); }
+.sx13 { inline-size: 100%; min-inline-size: 640px; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 23px; }
+.sx13 th, .sx13 td { text-align: start; vertical-align: top; padding: var(--space-4) var(--space-5); border-block-end: 1px solid var(--line); }
+.sx13 thead th { font: 700 18px/24px var(--font-heading); color: var(--heading); }
+.sx13 tbody th { color: var(--ink-muted); font-weight: 600; inline-size: 18%; }
+.sx13 td { color: var(--ink-muted); }
+.sx13 .us { background: var(--surface-sky); color: var(--ink); font-weight: 600; }
+.sx13 thead .us { border-radius: var(--radius-md) var(--radius-md) 0 0; color: var(--brand); }
+.sx13 tbody tr:last-child .us { border-radius: 0 0 var(--radius-md) var(--radius-md); border-block-end: 0; }

@@ -1,0 +1,28 @@
+/* 10.1 photo behind the promise */
+.sx10-a { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-24); }
+.sx10-a > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -2; }
+.sx10-a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,56,130,.96) 35%, rgba(11,56,130,.55)); }
+.sx10-a h2 { max-inline-size: 14ch; }
+.sx10-a-lead { font: 600 19px/28px var(--font-body); color: #aedaf3; margin: 0 0 var(--space-3); }
+.sx10-a-ticks { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-block-start: var(--space-6); color: #e3effa; }
+.sx10-a-ticks li { display: inline-flex; gap: 8px; align-items: center; }
+.sx10-a-ticks .mk-icon { color: #7fc3ea; }
+@media (max-width: 767px) { .sx10-a { padding-block: var(--space-16); } .sx10-a::after { background: rgba(11,56,130,.9); } }
+
+/* 10.2 faces next to the button */
+.sx10-b-row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-10); align-items: center; }
+.sx10-b-row .lead { margin-block-end: 0; }
+.sx10-b-faces { display: flex; }
+.sx10-b-faces img { inline-size: 84px; block-size: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 3px solid var(--surface); background: #13539b; }
+.sx10-b-faces img + img { margin-inline-start: -22px; }
+.sx10-b-cta { display: grid; gap: var(--space-2); justify-items: center; }
+.sx10-b-cta .mk-cap { margin: 0; }
+@media (max-width: 1023px) { .sx10-b-row { grid-template-columns: 1fr; gap: var(--space-6); } .sx10-b-cta { justify-items: start; } }
+@media (max-width: 479px) { .sx10-b-faces img { inline-size: 64px; block-size: 64px; } .sx10-b-cta .mk-btn { inline-size: 100%; } }
+
+/* 10.3 two doors */
+.sx10-c { display: grid; grid-template-columns: 1fr 1fr; }
+.sx10-c-half { padding: var(--space-16) max(var(--gutter), calc((100vw - var(--container-max)) / 2)); padding-inline-end: var(--space-12); }
+.sx10-c-half + .sx10-c-half { padding-inline: var(--space-12) max(var(--gutter), calc((100vw - var(--container-max)) / 2)); }
+.sx10-c-half h2 { margin-block-start: var(--space-3); }
+@media (max-width: 860px) { .sx10-c { grid-template-columns: 1fr; } .sx10-c-half, .sx10-c-half + .sx10-c-half { padding: var(--space-12) var(--gutter); } }

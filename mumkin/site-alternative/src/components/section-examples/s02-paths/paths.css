@@ -1,0 +1,28 @@
+/* 2.1 photo cards */
+.sx2-a { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-5); margin-block-start: var(--space-8); }
+.sx2-a-card { position: relative; display: grid; min-block-size: 420px; border-radius: var(--radius-lg); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
+.sx2-a-card img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -2; transition: transform .4s; }
+.sx2-a-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(4,20,48,.88)); }
+.sx2-a-card:hover img { transform: scale(1.04); }
+.sx2-a-body { align-self: end; display: grid; gap: var(--space-2); padding: var(--space-6); }
+.sx2-a-body .mk-eyebrow { color: #aedaf3; }
+.sx2-a-body b { font: 700 22px/28px var(--font-heading); }
+.sx2-a-body .arrow-link { color: #fff; }
+@media (max-width: 1023px) { .sx2-a { grid-template-columns: 1fr 1fr; } .sx2-a-card.big { grid-column: 1 / -1; } .sx2-a-card { min-block-size: 320px; } }
+@media (max-width: 599px) { .sx2-a { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sx2-a-card img { transition: none; } }
+
+/* 2.2 finish the sentence */
+.sx2-b-q { font: 700 clamp(28px, 4vw, 44px)/1.15 var(--font-heading); color: var(--heading); letter-spacing: -.02em; margin: 0 0 var(--space-6); }
+.sx2-b { list-style: none; padding: 0; display: grid; border-block-start: 1px solid var(--line-strong); }
+.sx2-b a { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-6); align-items: center; padding-block: var(--space-6); border-block-end: 1px solid var(--line-strong); text-decoration: none; color: var(--heading); }
+.sx2-b span { font: 700 clamp(24px, 3vw, 36px)/1.2 var(--font-heading); letter-spacing: -.02em; transition: translate .2s; }
+.sx2-b small { color: var(--ink-muted); font-size: 15px; }
+.sx2-b .mk-icon { inline-size: 28px; block-size: 28px; color: var(--accent); }
+.sx2-b a:hover span, .sx2-b a:focus-visible span { translate: 8px 0; color: var(--brand); }
+@media (max-width: 767px) { .sx2-b a { grid-template-columns: 1fr auto; gap: 4px var(--space-4); } .sx2-b small { grid-row: 2; } .sx2-b .mk-icon { grid-row: 1 / 3; grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .sx2-b span { transition: none; } }
+
+/* 2.3 one line */
+.sx2-c { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-10); margin: 0; color: var(--ink-muted); }
+.sx2-c span { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }

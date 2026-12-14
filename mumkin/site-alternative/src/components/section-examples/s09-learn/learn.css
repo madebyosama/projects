@@ -1,0 +1,38 @@
+/* 9.1 workshops by audience */
+.sx9-a { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.sx9-a-card { display: grid; gap: var(--space-2); align-content: start; text-decoration: none; color: var(--ink); }
+.sx9-a-card .ph { display: block; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; margin-block-end: var(--space-2); background: var(--brand); }
+.sx9-a-card img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .3s; }
+.sx9-a-card:hover img { transform: scale(1.04); }
+.sx9-a-card .kind { font: 700 11px/16px var(--font-notch); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.sx9-a-card b { font: var(--text-h4); color: var(--heading); }
+.sx9-a-card .fmt { color: var(--ink-muted); font-size: 15px; }
+@media (max-width: 1023px) { .sx9-a { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .sx9-a { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sx9-a-card img { transition: none; } }
+
+/* 9.2 bookshelf */
+.sx9-b { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); align-items: center; }
+.sx9-b h2 { margin-block: var(--space-3) var(--space-6); }
+.sx9-b-list { list-style: none; padding: 0; margin: 0 0 var(--space-8); counter-reset: bk; border-block-start: 1px solid var(--line); }
+.sx9-b-list li { counter-increment: bk; border-block-end: 1px solid var(--line); }
+.sx9-b-list a { display: grid; grid-template-columns: 36px 1fr; gap: 2px var(--space-3); padding-block: var(--space-3); text-decoration: none; color: var(--ink); }
+.sx9-b-list a::before { content: counter(bk, decimal-leading-zero); grid-row: span 2; font: 700 15px/24px var(--font-heading); color: var(--accent); }
+.sx9-b-list b { font: 700 17px/24px var(--font-heading); color: var(--heading); }
+.sx9-b-list span { font-size: 14px; color: var(--ink-muted); }
+.sx9-b-list a:hover b { text-decoration: underline; }
+.sx9-b-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); align-items: end; padding: var(--space-12) var(--space-6) var(--space-6); border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 70%, #fff, var(--surface-sky) 70%); border-block-end: 10px solid var(--brand); }
+.sx9-b-shelf .book3d { --t: 22px; }
+@media (max-width: 1023px) { .sx9-b { grid-template-columns: 1fr; gap: var(--space-8); } }
+@media (max-width: 599px) { .sx9-b-shelf { grid-template-columns: repeat(3, 1fr); padding: var(--space-6) var(--space-4); } .sx9-b-shelf > :nth-child(n+4) { display: none; } }
+
+/* 9.3 three ways to keep growing */
+.sx9-c { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-block-start: var(--space-8); }
+.sx9-c-card { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-8); border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: box-shadow .2s, border-color .2s; }
+.sx9-c-card:hover { box-shadow: var(--shadow-2); border-color: var(--accent); }
+.sx9-c-card .ic { inline-size: 48px; block-size: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sky); color: var(--accent-text); margin-block-end: var(--space-2); }
+.sx9-c-card .kind { font: 700 11px/16px var(--font-notch); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.sx9-c-card b { font: var(--text-h4); color: var(--heading); }
+.sx9-c-card p { margin: 0; color: var(--ink-muted); }
+.sx9-c-card .arrow-link { margin-block-start: var(--space-2); }
+@media (max-width: 1023px) { .sx9-c { grid-template-columns: 1fr; } }
