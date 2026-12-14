@@ -422,10 +422,23 @@ a.mk-chip { text-decoration: none; }
 .video figcaption { display: grid; gap: 2px; margin-block-start: 12px; }
 .video figcaption b { font: 700 16px/22px var(--font-heading); color: var(--heading); }
 .video figcaption span { color: var(--muted, #5b6b82); font-size: 14px; }
-/* shorts: a row of vertical videos that scrolls sideways on small screens */
-.shorts-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: var(--space-5); overflow-x: auto; padding-block-end: 8px; scroll-snap-type: x mandatory; }
-.shorts-row > * { scroll-snap-align: start; }
-.shorts-row .video figcaption b { font-size: 14px; line-height: 19px; }
+/* carousel: fixed-width cards in a sideways row; arrows when they overflow */
+.carousel { position: relative; }
+.carousel .track { display: grid; grid-auto-flow: column; grid-auto-columns: var(--card, 200px); gap: var(--space-5); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block-end: 4px; }
+.carousel .track::-webkit-scrollbar { display: none; }
+.carousel .track > * { scroll-snap-align: start; }
+.carousel.shorts { --card: clamp(150px, 42vw, 200px); }
+.carousel.wide { --card: min(340px, 82vw); }
+.carousel.shorts .video figcaption b { font-size: 14px; line-height: 19px; }
+.carousel .arrow { position: absolute; z-index: 4; inset-block-start: var(--arrow-y, 40%); translate: 0 -50%; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--brand); box-shadow: var(--shadow-2); cursor: pointer; transition: opacity .2s, background .2s, color .2s; }
+.carousel .arrow.prev { inset-inline-start: -14px; }
+.carousel .arrow.next { inset-inline-end: -14px; }
+.carousel .arrow:hover:not(:disabled), .carousel .arrow:focus-visible { background: var(--brand); color: #fff; }
+.carousel .arrow:disabled { opacity: 0; pointer-events: none; }
+.carousel .arrow .mk-icon { inline-size: 20px; block-size: 20px; }
+[dir="rtl"] .carousel .arrow .mk-icon { scale: -1 1; }
+.carousel.wide { --arrow-y: 36%; }
+@media (max-width: 600px) { .carousel .arrow { display: none; } } /* phones swipe */
 
 /* real book covers (public/images/books/<slug>.webp) */
 .mk-cover.photo { padding: 0; background: var(--surface-sky); }

@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import SlotPicker from '@/components/SlotPicker';
 import Video from '@/components/Video';
 import Shorts, { shortsFor } from '@/components/Shorts';
+import Carousel from '@/components/Carousel';
 import { site } from '@/content/site';
 import { CoachCard, CoachFacts, Crumbs, Portrait } from '@/components/blocks';
 
@@ -91,9 +92,12 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
               <section id="videos">
                 <h2 className="mk-h h2">Watch {first} coach</h2>
                 {myShorts.length > 0 && <Shorts list={myShorts} />}
-                <div className="video-grid two" style={{ marginBlockStart: myShorts.length ? 32 : 0 }}>
-                  {myVideos.map((v) => <Video key={v.id} {...v} by={v.coaches.length > 1 ? `With ${v.coaches.filter((s) => s !== c.slug).map((s) => getCoach(s)?.name).join(' and ')}` : ''} />)}
-                </div>
+                {myVideos.length > 0 && (() => {
+                  const items = myVideos.map((v) => <Video key={v.id} {...v} by={v.coaches.length > 1 ? `With ${v.coaches.filter((s) => s !== c.slug).map((s) => getCoach(s)?.name).join(' and ')}` : ''} />);
+                  return myVideos.length > 2
+                    ? <div style={{ marginBlockStart: myShorts.length ? 32 : 0 }}><Carousel label={`Videos with ${first}`} className="wide">{items}</Carousel></div>
+                    : <div className="video-grid two" style={{ marginBlockStart: myShorts.length ? 32 : 0 }}>{items}</div>;
+                })()}
               </section>
             )}
             <section id="training">
