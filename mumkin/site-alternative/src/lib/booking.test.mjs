@@ -1,7 +1,7 @@
 // Run: node --test src/lib/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addSlots, checkBooking, fmt, makeRef, openSlots } from './booking.ts';
+import { addSlots, checkBooking, dayKey, fmt, makeRef, openSlots, slotStates } from './booking.ts';
 
 const form = (o) => { const fd = new FormData(); for (const [k, v] of Object.entries(o)) fd.set(k, v); return fd; };
 const ok = { type: 'free', at: '2030-01-08T16:00', tz: 'PKT', name: 'Ayesha Khan', email: 'a@x.pk', phone: '+92 300 1234567', country: 'Pakistan' };
@@ -17,6 +17,13 @@ test('open slots skip past, booked and malformed times; cancelled bookings free 
   const avail = ['2030-01-08T09:00', '2030-01-08T16:00', '2030-01-08T18:00', 'nonsense', '2030-01-08T16:00'];
   const bookings = [{ coach: 'a', at: '2030-01-08T18:00', status: 'payment-sent' }, { coach: 'a', at: '2030-01-08T16:00', status: 'cancelled' }, { coach: 'b', at: '2030-01-08T16:00', status: 'confirmed' }];
   assert.deepEqual(openSlots(avail, bookings, 'a', now), ['2030-01-08T16:00']);
+  assert.deepEqual(slotStates([...avail, '2030-01-08T20:00'], [...bookings, { coach: 'a', at: '2030-01-08T20:00', status: 'confirmed', name: 'secret' }], 'a', now),
+    [{ at: '2030-01-08T16:00', state: 'open' }, { at: '2030-01-08T18:00', state: 'held' }, { at: '2030-01-08T20:00', state: 'booked' }]);
+});
+
+test('day of a slot depends on the time zone', () => {
+  assert.equal(dayKey('2030-01-08T01:00', 'PKT'), '2030-01-08');
+  assert.equal(dayKey('2030-01-08T01:00', 'AST'), '2030-01-07');
 });
 
 test('adding times: weekly repeats, no duplicates, bad input ignored', () => {

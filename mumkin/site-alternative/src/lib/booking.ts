@@ -29,11 +29,18 @@ export function fmt(at: string, tz: Tz) {
   };
 }
 
-// Future slots of one coach that nobody holds; a booking holds its slot until it is cancelled.
-export function openSlots(available: string[], bookings: Booking[], coach: string, now = Date.now()) {
-  const held = new Set(bookings.filter((b) => b.coach === coach && b.status !== 'cancelled').map((b) => b.at));
-  return [...new Set(available)].filter((s) => isSlot(s) && slotTime(s) > now && !held.has(s)).sort();
+// Every future slot of one coach and whether clients can take it. A booking holds its slot until it is cancelled:
+// confirmed ones show as booked, unpaid or unchecked ones as held. Never says who booked.
+export type SlotState = 'open' | 'held' | 'booked';
+export function slotStates(available: string[], bookings: Booking[], coach: string, now = Date.now()) {
+  const taken = new Map(bookings.filter((b) => b.coach === coach && b.status !== 'cancelled').map((b) => [b.at, b.status === 'confirmed' ? 'booked' : 'held'] as const));
+  return [...new Set(available)].filter((s) => isSlot(s) && slotTime(s) > now).sort().map((at) => ({ at, state: (taken.get(at) ?? 'open') as SlotState }));
 }
+export const openSlots = (available: string[], bookings: Booking[], coach: string, now = Date.now()) =>
+  slotStates(available, bookings, coach, now).filter((s) => s.state === 'open').map((s) => s.at);
+
+// Calendar date of a slot in Pakistan or Saudi time, e.g. "2030-01-08".
+export const dayKey = (at: string, tz: Tz) => new Date(slotTime(at)).toLocaleDateString('en-CA', { timeZone: tz === 'PKT' ? 'Asia/Karachi' : 'Asia/Riyadh' });
 
 // Today's date in Pakistan, e.g. "2026-12-14": the earliest day staff can open times on.
 export const todayPkt = () => new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);

@@ -2,7 +2,7 @@
 // shortcut: local JSON files on one server; replace these functions with Supabase before running on serverless hosting.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { makeRef, openSlots, type Booking } from './booking';
+import { makeRef, openSlots, slotStates, type Booking } from './booking';
 
 const dir = path.join(process.cwd(), 'data');
 const receipts = path.join(dir, 'receipts');
@@ -25,8 +25,8 @@ export async function setAvailability(coach: string, slots: string[]) {
 
 export const getBookings = async () => read<Booking[]>('bookings.json', []);
 export const getBooking = async (ref: string) => (await getBookings()).find((b) => b.ref === ref);
-export async function getOpenSlots(coach: string) {
-  return openSlots((await getAvailability())[coach] ?? [], await getBookings(), coach);
+export async function getSlotStates(coach: string) {
+  return slotStates((await getAvailability())[coach] ?? [], await getBookings(), coach);
 }
 
 const types: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' };

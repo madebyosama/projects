@@ -377,3 +377,9 @@ a.mk-chip { text-decoration: none; }
 @media (max-width: 599px) { .checks-grid { grid-template-columns: 1fr; } }
 [tabindex="-1"]:focus { outline: none; }
 
+
+/* footer social links */
+.mk-footer .social { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: var(--space-5) 0 0; padding: 0; }
+.mk-footer .social a { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); color: #fff; transition: background .15s, color .15s, border-color .15s; }
+.mk-footer .social a:hover { background: #fff; border-color: #fff; color: var(--brand); text-decoration: none; }
+.mk-footer .social .mk-icon { inline-size: 20px; block-size: 20px; }

@@ -1,14 +1,27 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { fmt, type Tz } from '@/lib/booking';
+import { dayKey, fmt, type SlotState, type Tz } from '@/lib/booking';
 import Icon from './Icon';
 
-// Open times come from /api/slots, set by Mumkin in /app/availability.
+// Times come from /api/slots (set in /app/availability). Held and booked times are shown but can't be picked.
+type Slot = { at: string; state: SlotState };
+const DAYS = 10; // days shown, starting from the first day with a time
+
+// A stretch of calendar days, so days without times show as unavailable instead of disappearing.
+function daysFrom(first: string, last: string) {
+  const out: string[] = [];
+  for (let t = Date.parse(`${first}T12:00:00Z`); out.length < DAYS && t <= Date.parse(`${last}T12:00:00Z`); t += 86_400_000) out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
+const dayLabel = (key: string) => {
+  const d = new Date(`${key}T12:00:00Z`);
+  return { dow: d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short' }), d: d.getUTCDate(), full: d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }) };
+};
 export default function SlotPicker({ slug }: { slug: string }) {
   const [type, setType] = useState<'free' | 'paid'>('free');
   const [tz, setTz] = useState<Tz>('PKT');
-  const [slots, setSlots] = useState<string[] | null>(null);
+  const [slots, setSlots] = useState<Slot[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [day, setDay] = useState<string>();
   const [at, setAt] = useState<string | null>(null);
@@ -17,10 +30,13 @@ export default function SlotPicker({ slug }: { slug: string }) {
     fetch(`/api/slots/${slug}`).then((r) => r.json()).then((d) => setSlots(d.slots)).catch(() => setFailed(true));
   }, [slug]);
 
-  const byDay = new Map<string, string[]>();
-  for (const s of slots ?? []) { const d = fmt(s, tz).day; byDay.set(d, [...(byDay.get(d) ?? []), s]); }
-  const days = [...byDay.keys()].slice(0, 10);
-  const shown = day && byDay.has(day) ? day : days[0];
+  const byDay = new Map<string, Slot[]>();
+  for (const s of slots ?? []) { const k = dayKey(s.at, tz); byDay.set(k, [...(byDay.get(k) ?? []), s]); }
+  const keys = [...byDay.keys()];
+  const days = keys.length ? daysFrom(keys[0], keys[keys.length - 1]) : [];
+  const hasOpen = (k: string) => (byDay.get(k) ?? []).some((s) => s.state === 'open');
+  const anyOpen = days.some(hasOpen);
+  const shown = day && hasOpen(day) ? day : days.find(hasOpen);
 
   return (
     <div className="mk-book" id="book">
@@ -35,22 +51,33 @@ export default function SlotPicker({ slug }: { slug: string }) {
       </div>
       {slots === null ? (
         <p className="mk-cap" role="status">{failed ? 'We couldn’t load the times. Please refresh the page.' : 'Loading times…'}</p>
-      ) : !days.length ? (
+      ) : !anyOpen ? (
         <p className="mk-muted">No open times right now. <Link href="/contact">Message us</Link> and we’ll find one.</p>
       ) : (
         <>
           <div className="mk-days" role="group" aria-label="Day">
-            {days.map((d) => (
-              <button key={d} className="mk-day" aria-pressed={d === shown} aria-label={d} onClick={() => { setDay(d); setAt(null); }}>
-                {d.split(' ')[0]}<b>{d.split(' ')[1]}</b>
-              </button>
-            ))}
+            {days.map((d) => {
+              const l = dayLabel(d), open = hasOpen(d), why = byDay.has(d) ? 'fully booked' : 'no times';
+              return (
+                <button key={d} className="mk-day" aria-pressed={d === shown} disabled={!open} title={open ? undefined : why}
+                  aria-label={`${l.full}${open ? '' : `, ${why}`}`} onClick={() => { setDay(d); setAt(null); }}>
+                  {l.dow}<b>{l.d}</b>
+                </button>
+              );
+            })}
           </div>
           <div className="mk-slots" role="group" aria-label="Time">
-            {(byDay.get(shown!) ?? []).map((s) => (
-              <button key={s} className="mk-slot" aria-pressed={at === s} onClick={() => setAt(s)}>{fmt(s, tz).time}</button>
-            ))}
+            {(byDay.get(shown!) ?? []).map((s) => {
+              const t = fmt(s.at, tz).time;
+              return (
+                <button key={s.at} className={`mk-slot${s.state === 'held' ? ' held' : ''}`} aria-pressed={at === s.at} disabled={s.state !== 'open'}
+                  aria-label={s.state === 'open' ? t : `${t}, ${s.state === 'held' ? 'being held by someone else' : 'already booked'}`} onClick={() => setAt(s.at)}>
+                  {t}
+                </button>
+              );
+            })}
           </div>
+          <div className="mk-legend-row" aria-hidden="true"><span><i />Free</span><span><i className="sel" />Your pick</span><span><i className="held" />Held</span><span><i className="off" />Booked or unavailable</span></div>
         </>
       )}
       <div style={{ marginBlockStart: 16 }}>

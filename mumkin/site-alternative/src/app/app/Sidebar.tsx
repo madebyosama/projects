@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import Icon from '@/components/Icon';
 import { signOut } from './actions';
 
-const links = [['/app', 'Overview', 'chart'], ['/app/bookings', 'Bookings', 'calendar'], ['/app/availability', 'Availability', 'clock'], ['/app/content', 'Content', 'book']] as const;
+const links = [['/app', 'Overview', 'chart'], ['/app/bookings', 'Bookings', 'calendar'], ['/app/coaches', 'Coaches', 'users'], ['/app/availability', 'Availability', 'clock'], ['/app/content', 'Content', 'book']] as const;
 
 export default function Sidebar() {
   const path = usePathname();

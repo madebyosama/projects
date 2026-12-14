@@ -14,6 +14,24 @@
       "address": "Coaches based in Riyadh"
     }
   ],
+  "social": [
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/mumkincoaching"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mumkincoaching"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/mumkincoaching"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCnZKOQlYoDNtJUSp0hBZ5BQ"
+    }
+  ],
   "nav": [
     {
       "label": "Our coaches",
