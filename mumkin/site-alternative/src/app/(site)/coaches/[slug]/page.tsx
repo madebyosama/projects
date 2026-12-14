@@ -7,6 +7,7 @@ import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import SlotPicker from '@/components/SlotPicker';
 import Video from '@/components/Video';
+import Shorts, { shortsFor } from '@/components/Shorts';
 import { site } from '@/content/site';
 import { CoachCard, CoachFacts, Crumbs, Portrait } from '@/components/blocks';
 
@@ -26,6 +27,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
   const myAreas = c.areas.map((s) => areas.find((a) => a.slug === s)!);
   const myBooks = books.filter((b) => b.authorSlug === c.slug);
   const myVideos = site.videos.filter((v) => v.coaches.includes(c.slug));
+  const myShorts = shortsFor((s) => s.coaches.includes(c.slug), 8);
   const myCourses = courses.filter((x) => x.facilitator === c.slug);
   const myQuotes = quotes.filter((q) => q.coaches.includes(c.slug));
   const others = coaches.filter((x) => x.slug !== c.slug);
@@ -60,7 +62,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
           <nav className="mk-tabs" aria-label="On this page">
             <a href="#about">About</a><a href="#areas">Areas</a><a href="#training">Training</a><a href="#sessions">How sessions work</a>
             {myQuotes.length > 0 && <a href="#reviews">Client words</a>}
-            {myVideos.length > 0 && <a href="#videos">Videos</a>}
+            {(myVideos.length > 0 || myShorts.length > 0) && <a href="#videos">Videos</a>}
             {(myBooks.length > 0 || myCourses.length > 0) && <a href="#learn">Books and workshops</a>}
             <a href="#book">Availability</a>
           </nav>
@@ -85,10 +87,11 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
                 ))}
               </div>
             </section>
-            {myVideos.length > 0 && (
+            {(myVideos.length > 0 || myShorts.length > 0) && (
               <section id="videos">
                 <h2 className="mk-h h2">Watch {first} coach</h2>
-                <div className="video-grid two">
+                {myShorts.length > 0 && <Shorts list={myShorts} />}
+                <div className="video-grid two" style={{ marginBlockStart: myShorts.length ? 32 : 0 }}>
                   {myVideos.map((v) => <Video key={v.id} {...v} by={v.coaches.length > 1 ? `With ${v.coaches.filter((s) => s !== c.slug).map((s) => getCoach(s)?.name).join(' and ')}` : ''} />)}
                 </div>
               </section>

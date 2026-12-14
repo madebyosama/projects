@@ -25,7 +25,9 @@
       "8 hours, live online",
       "2-hour sessions on 4 Saturdays",
       "Mumkin certificate of completion"
-    ]
+    ],
+    "image": "/images/workshops/leading-by-coaching.webp",
+    "imageAlt": "Nayyer Abdul Rab teaching a Leading by Coaching group at a whiteboard"
   },
   {
     "slug": "empower-yourself-to-succeed",
@@ -54,7 +56,9 @@
       "Lessons, reference material and a certificate",
       "Offered twice a year"
     ],
-    "facilitator": "nayyer-abdul-rab"
+    "facilitator": "nayyer-abdul-rab",
+    "image": "/images/workshops/empower-yourself-to-succeed.webp",
+    "imageAlt": "A learner writing goals in a notebook beside a laptop"
   },
   {
     "slug": "intelligent-parenting",
@@ -77,6 +81,8 @@
       "4 weeks, every Saturday",
       "8 to 10 am Saudi time (10 am to 12 pm Pakistan time)",
       "Reading and tasks between sessions, e-certificate"
-    ]
+    ],
+    "image": "/images/workshops/intelligent-parenting.webp",
+    "imageAlt": "Mumkin Majlis: Bring out the leader in your child, with Mumkin coaches"
   }
 ]

@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
 import DemoForm from '@/components/DemoForm';
 import { Crumbs } from '@/components/blocks';
-import { courses, getCourse } from '@/content/library';
+import { courses, getCourse, history, when } from '@/content/library';
+import Video from '@/components/Video';
 import { getCoach } from '@/content/coaches';
 import { getArea } from '@/content/areas';
 
@@ -20,6 +21,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!c) notFound();
   const fac = c.facilitator ? getCoach(c.facilitator) : undefined;
   const area = getArea(c.area)!;
+  const past = history.filter((h) => h.workshop === c.slug && h.video).sort((a, b) => Number(b.kind === 'Introductory session') - Number(a.kind === 'Introductory session')).slice(0, 3);
 
   return (
     <>
@@ -34,7 +36,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <div className="btn-row"><a className="mk-btn" href="#dates">Get the next dates <Icon name="arrow" className="mk-flip" /></a></div>
             <p className="mk-cap" style={{ marginBlockStart: 12 }}>No payment now. We’ll email the dates and price.</p>
           </div>
-          <div className="course-media"><span className={`mk-art ${c.art}`}><span className="t">{c.title}</span></span></div>
+          <div className="course-media"><img className="mk-art photo" src={c.image} alt={c.imageAlt} /></div>
         </div>
       </section>
 
@@ -68,6 +70,19 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
       </section>
+
+      {past.length > 0 && (
+        <section className="section" id="videos">
+          <div className="wrap">
+            <span className="mk-eyebrow">See it in action</span>
+            <h2 className="mk-h h2" style={{ marginBlock: '12px 32px' }}>Watch past sessions</h2>
+            <div className="video-grid">
+              {past.map((h) => <Video key={h.video} id={h.video} title={h.title} by={`${h.kind} · ${when(h.date)}`} />)}
+            </div>
+            <p style={{ marginBlockStart: 24 }}><Link className="arrow-link" href="/workshops#past">All past workshops <Icon name="arrow" className="mk-flip" /></Link></p>
+          </div>
+        </section>
+      )}
 
       <section className="section sky" id="dates" style={{ scrollMarginBlockStart: 80 }}>
         <div className="wrap" style={{ maxInlineSize: 880 }}>

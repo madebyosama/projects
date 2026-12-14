@@ -4,7 +4,8 @@ import ConceptA from './concept-a/ConceptA';
 import ConceptB from './concept-b/ConceptB';
 import ConceptC from './concept-c/ConceptC';
 import ConceptD from './concept-d/ConceptD';
+import ConceptE from './concept-e/ConceptE';
 
 export default function HeroExamples() {
-  return <><ConceptA /><ConceptB /><ConceptC /><ConceptD /></>;
+  return <><ConceptA /><ConceptB /><ConceptC /><ConceptD /><ConceptE /></>;
 }

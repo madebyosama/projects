@@ -5,6 +5,7 @@ import { areas, getArea } from '@/content/areas';
 import { coachesIn } from '@/content/coaches';
 import Icon from '@/components/Icon';
 import { CoachCard, Crumbs, NotSure } from '@/components/blocks';
+import Shorts, { shortsFor } from '@/components/Shorts';
 
 export const instant = false; // all slugs prerendered below
 export const generateStaticParams = () => areas.map((a) => ({ slug: a.slug }));
@@ -18,6 +19,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const a = getArea((await params).slug);
   if (!a) notFound();
   const list = coachesIn(a.slug);
+  const shorts = shortsFor((s) => s.areas.includes(a.slug));
   const others = areas.filter((x) => x.slug !== a.slug).slice(0, 4);
 
   return (
@@ -55,6 +57,16 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           {a.note && <p className="note"><Icon name="info" />{a.note}</p>}
         </div>
       </section>
+
+      {shorts.length > 0 && (
+        <section className="section tight" id="watch">
+          <div className="wrap">
+            <span className="mk-eyebrow">Watch</span>
+            <h2 className="mk-h h2" style={{ marginBlock: '12px 24px' }}>A minute on {a.short.toLowerCase()}</h2>
+            <Shorts list={shorts} />
+          </div>
+        </section>
+      )}
 
       <section className="section sky" id="coaches">
         <div className="wrap">

@@ -124,6 +124,6 @@ export function NotSure() {
 
 export function Cover({ b }: { b: Book }) {
   return (
-    <div className="mk-cover photo"><img src={`/images/books/${b.slug}.webp`} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" /></div>
+    <div className="book3d"><div className="mk-cover photo"><img src={`/images/books/${b.slug}.webp`} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" /><span className="pages" /></div></div>
   );
 }

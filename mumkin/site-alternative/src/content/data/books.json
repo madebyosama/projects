@@ -5,14 +5,36 @@
     "author": "Muhammad Umair Akram",
     "authorSlug": "muhammad-umair-akram",
     "language": "English",
-    "summary": "True coaching stories of people who faced their fears, and changed. Not a book of theory: real coaching conversations with people who confronted their fears, beliefs and shortcomings, and the inner change that followed.",
+    "summary": "True coaching stories of people who faced their fears and changed. Not a book of theory: real coaching conversations, emotional breakthroughs and practical insight into how people move from confusion to clarity, and from pressure to purpose.",
     "buyUrl": "https://www.amazon.com/dp/B0G93RHCD6/",
     "shop": "Amazon",
     "tone": "",
     "next": {
       "label": "Talk to Umair",
       "href": "/coaches/muhammad-umair-akram"
-    }
+    },
+    "price": "",
+    "pages": "272",
+    "tagline": "A powerful exploration of personal growth, emotional intelligence, and becoming your best self.",
+    "taglineEn": "",
+    "credits": [
+      "By an ICF Professional Certified Coach (PCC)",
+      "Drawn from more than 2,500 hours of coaching"
+    ],
+    "themes": [
+      "Identity and self-awareness",
+      "Emotional intelligence and emotional regulation",
+      "Resilience in the face of challenges",
+      "Mindset shifts and breaking limiting beliefs",
+      "Habits, discipline and consistency",
+      "Leadership, responsibility and personal integrity",
+      "Living with purpose and conscious intention"
+    ],
+    "editions": [
+      "Paperback",
+      "Kindle"
+    ],
+    "teasers": []
   },
   {
     "slug": "beyond-coaching",
@@ -27,7 +49,22 @@
     "next": {
       "label": "Empower Yourself to Succeed",
       "href": "/workshops/empower-yourself-to-succeed"
-    }
+    },
+    "price": "PKR 500",
+    "pages": "",
+    "tagline": "Recollections of a coach.",
+    "taglineEn": "",
+    "credits": [
+      "Foreword by Richard Bernstein, CEO, Marsvenus Coaching"
+    ],
+    "themes": [],
+    "editions": [
+      "Paperback"
+    ],
+    "teasers": [
+      "Fx-P6T8Ehcc",
+      "5CcmVGXVOeo"
+    ]
   },
   {
     "slug": "distracted",
@@ -42,7 +79,22 @@
     "next": {
       "label": "Empower Yourself to Succeed",
       "href": "/workshops/empower-yourself-to-succeed"
-    }
+    },
+    "price": "PKR 750",
+    "pages": "",
+    "tagline": "Powerful real-life coaching stories of people who overcame their distractions to achieve more.",
+    "taglineEn": "",
+    "credits": [
+      "Foreword by Yameenuddin Ahmed, CEO, Timelenders"
+    ],
+    "themes": [],
+    "editions": [
+      "Paperback"
+    ],
+    "teasers": [
+      "ZOHZJ2Lr0mQ",
+      "XbGW0LWlJEA"
+    ]
   },
   {
     "slug": "andar-ki-dastak",
@@ -57,7 +109,24 @@
     "next": {
       "label": "Empower Yourself to Succeed",
       "href": "/workshops/empower-yourself-to-succeed"
-    }
+    },
+    "price": "PKR 700",
+    "pages": "",
+    "tagline": "کارپوریٹ اور لائف کوچ کے سوال، جن کے جواب آپ کی زندگی بدل سکتے ہیں۔",
+    "taglineEn": "A corporate and life coach’s questions, whose answers can change your life.",
+    "credits": [
+      "Translated by Aleem Ahmed",
+      "Launched at the Karachi International Book Fair 2024"
+    ],
+    "themes": [],
+    "editions": [
+      "Paperback",
+      "Ebook"
+    ],
+    "teasers": [
+      "fU6cf954iTs",
+      "gMola2cDalI"
+    ]
   },
   {
     "slug": "tarbiyat-ke-jadeed-usloob",
@@ -72,6 +141,22 @@
     "next": {
       "label": "Intelligent Parenting workshop",
       "href": "/workshops/intelligent-parenting"
-    }
+    },
+    "price": "PKR 900",
+    "pages": "",
+    "tagline": "واقعات جو دل کو چھو لیں، رہنمائی جو زندگی بدل دے",
+    "taglineEn": "Stories that touch the heart, guidance that changes lives.",
+    "credits": [
+      "Translated and adapted by Aleem Ahmed"
+    ],
+    "themes": [],
+    "editions": [
+      "Paperback",
+      "Ebook"
+    ],
+    "teasers": [
+      "LyBzWYc6otA",
+      "Q9IAg3iq1ro"
+    ]
   }
 ]

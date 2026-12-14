@@ -6,11 +6,12 @@ import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import Video from '@/components/Video';
+import Shorts, { shortsFor } from '@/components/Shorts';
 import { site } from '@/content/site';
 import { AreaTile, ClosingBand, Cover, SectionHead } from '@/components/blocks';
-// Hero concepts A–C are hidden; uncomment this import and <HeroExamples /> below to show them again.
+// Hero concepts A–D are saved in components/hero-examples and hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
-import ConceptD from '@/components/hero-examples/concept-d/ConceptD'; // pitch-inspired hero, shown above the current one for review
+import ConceptE from '@/components/hero-examples/concept-e/ConceptE'; // video hero, shown above the current one for review
 
 // A different coach (with a photo) on each page load; the rest of the page stays prerendered.
 const pickHero = () => { const withPhoto = coaches.filter((c) => c.photo); return withPhoto[Math.floor(Math.random() * withPhoto.length)]; };
@@ -37,7 +38,7 @@ export default function Home() {
   return (
     <>
       {/* <HeroExamples /> */}
-      <ConceptD />
+      <ConceptE />
       <section className="home-hero">
         <div className="wrap">
           <div className="mk-hero mk-ring-deco">
@@ -117,13 +118,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section sky">
+      <section className="section sky" id="watch">
         <div className="wrap">
           <SectionHead eyebrow="Watch and learn" title="See our coaches at work" text="Short talks and full workshops, free on the Mumkin YouTube channel."
             action={<a className="mk-btn secondary" href={site.social.find((s) => s.label === 'YouTube')?.href} target="_blank" rel="noopener noreferrer">More on YouTube<span className="sr-only"> (opens in a new tab)</span></a>} />
           <div className="video-grid">
             {site.videos.slice(0, 3).map((v) => <Video key={v.id} {...v} by={v.coaches.map((s) => getCoach(s)?.name).filter(Boolean).join(' and ')} />)}
           </div>
+          <h3 className="mk-h h3" style={{ marginBlock: '48px 20px' }}>In a minute</h3>
+          <Shorts list={shortsFor(() => true)} />
         </div>
       </section>
 
@@ -190,7 +193,7 @@ export default function Home() {
           <div className="learn-grid">
             {[courses[0], courses[2]].map((c) => (
               <Link key={c.slug} href={`/workshops/${c.slug}`} className="learn-card">
-                <div className="media"><span className={`mk-art ${c.art}`}><span className="t">{c.title}</span></span></div>
+                <div className="media"><img className="mk-art photo" src={c.image} alt="" loading="lazy" /></div>
                 <div className="body"><span className="kind">Workshop · 4 Saturdays · Online</span><h3>{c.heading}</h3><p>{c.forWho}</p></div>
               </Link>
             ))}

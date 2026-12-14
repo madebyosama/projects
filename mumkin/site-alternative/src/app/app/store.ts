@@ -7,7 +7,7 @@ import { connection } from 'next/server';
 import { areas } from '@/content/areas';
 import type { Choices, Json } from '@/lib/cms';
 
-export const collections: Record<string, string> = { coaches: 'Coaches', books: 'Books', courses: 'Workshops', quotes: 'Quotes', site: 'Site settings' };
+export const collections: Record<string, string> = { coaches: 'Coaches', books: 'Books', courses: 'Workshops', 'workshop-history': 'Past workshops', quotes: 'Quotes', site: 'Site settings' };
 
 // shortcut: saves into src/content/data, so editing works on the dev server and changes go live by commit + deploy; move to a database if Mumkin must edit the live site
 export const canEdit = process.env.NODE_ENV !== 'production';
@@ -31,6 +31,8 @@ export function choices(name: string): Choices {
     roles: { senior: 'Senior leader', manager: 'Manager', owner: 'Business owner', professional: 'Professional', student: 'Student', parent: 'Parent', other: 'Other' },
     tone: { '': 'Navy', c2: 'Light', c3: 'Blue' }, art: { lead: 'Leading', empower: 'Empower', parent: 'Parenting' },
     coaches: coach, authorSlug: { '': 'Not a Mumkin coach', ...coach }, facilitator: coach,
+    kind: same('Workshop', 'Majlis', 'Corporate Majlis', 'Introductory session'),
+    workshop: { '': 'None', ...Object.fromEntries((read('courses') as { slug: string; title: string }[]).map((c) => [c.slug, c.title])) },
   };
 }
 
