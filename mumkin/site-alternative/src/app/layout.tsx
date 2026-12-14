@@ -3,6 +3,7 @@ import { Stack_Sans_Headline, Stack_Sans_Text, Stack_Sans_Notch } from 'next/fon
 import '@/styles/tokens.css';
 import '@/styles/components.css';
 import './globals.css';
+import '@/styles/motion.css';
 
 const head = Stack_Sans_Headline({ weight: ['700'], subsets: ['latin'], variable: '--ff-head' });
 const text = Stack_Sans_Text({ weight: ['400', '600'], subsets: ['latin'], variable: '--ff-text' });

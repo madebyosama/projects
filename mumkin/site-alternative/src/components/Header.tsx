@@ -23,7 +23,7 @@ export default function Header() {
         </Link>
         <nav aria-label="Main" className="desk-nav">
           {site.nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</Link>
+            <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}><span className="roll"><span data-t={n.label}>{n.label}</span></span></Link>
           ))}
         </nav>
         <div className="actions">
