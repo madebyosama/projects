@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=560 -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FormField — preview</title></head><body>
+<div class="mk-stage" style="gap:40px">
+<div style="inline-size:340px">
+ <div class="mk-field"><label for="n">Full name</label><input id="n" class="mk-input" value="Ayesha Khan" autocomplete="name"></div>
+ <div class="mk-field"><label for="e">Work email</label><input id="e" class="mk-input" aria-invalid="true" aria-describedby="e-err" value="ayesha@company"><span id="e-err" class="mk-error"><svg class="mk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg> Enter an email like name@company.com</span></div>
+ <div class="mk-field"><label for="p">WhatsApp number <span class="opt">(optional)</span></label><input id="p" class="mk-input" inputmode="tel" placeholder="+92 3xx xxxxxxx" aria-describedby="p-h"><span id="p-h" class="mk-help">We'll only use it to confirm your booking.</span></div>
+ <div class="mk-field"><label for="s">Country</label><select id="s" class="mk-select"><option>Pakistan</option><option>Saudi Arabia</option><option>Other</option></select></div>
+</div>
+<div style="inline-size:340px">
+ <fieldset style="border:0;padding:0;margin:0 0 16px"><legend class="mk-legend" style="margin-bottom:8px">Session format</legend>
+  <div style="display:grid;gap:8px"><label class="mk-option"><input type="radio" name="f" checked> <span>Online<small>Zoom or Google Meet link by email</small></span></label><label class="mk-option"><input type="radio" name="f"> <span>In person<small>Islamabad or Riyadh, where the coach offers it</small></span></label></div>
+ </fieldset>
+ <div class="mk-field"><label for="m">What would you like help with?</label><textarea id="m" class="mk-textarea" placeholder="A sentence or two is enough"></textarea></div>
+ <label class="mk-check"><input type="checkbox"> <span>Send me Mumkin's monthly email about new courses and books</span></label>
+</div></div></body></html>

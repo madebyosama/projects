@@ -1,0 +1,209 @@
+/* Mumkin design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand: #0b3882; /* Primary buttons, links in nav, headings accent, selected states. On light: navy fill with `on-brand` text. In the navy band it flips to white so the one primary button stays the brightest thing. */
+  --brand-hover: #13539b; /* Hover/pressed fill of primary buttons. */
+  --on-brand: #ffffff; /* Text and icons on a `brand` fill (11:1 both themes). */
+  --brand-deep: #072a62; /* Footer and the navy band background behind photos; never for text. */
+  --accent: #218bc5; /* The logo's sky blue. Icons, progress fills, rating stars, underlines and text 24px+ only (3.8:1 on white). Never body text. */
+  --accent-text: #14618f; /* Small accent text: eyebrows, inline links in body copy, 'Verified' labels. 6.7:1 on `surface`, 6.1:1 on `surface-sky`. Navy band: on navy `surface` only (5.7:1), not on navy `surface-sky`. */
+  --ink: #17283e; /* Body text and headings on `surface`, `surface-sky`, `surface-mist` (14.9:1). */
+  --heading: #0b3882; /* Display and section headings (11:1 on white, 10:1 on sky). */
+  --ink-muted: #425976; /* Secondary copy, card descriptions, meta lines. 7.2:1 on `surface`, 6.6:1 on `surface-sky`; 7.9:1 in the navy band. Replaces the pitch's #6F92B8 (3.2:1, fails AA). */
+  --ink-subtle: #5f718a; /* Captions, timestamps, helper text at 13px+. 5.0:1 on `surface` only; use `ink-muted` on tinted grounds. */
+  --surface: #ffffff; /* Page and card background. */
+  --surface-sky: #edf6fc; /* Tinted section bands, testimonial and 'how it works' sections, image placeholders. From the coming-soon page rings. */
+  --surface-mist: #f5f9fd; /* Subtle panels: filter drawer, form card, LMS sidebar. */
+  --line: #dce7f2; /* Decorative dividers and card outlines (not for control borders). */
+  --line-strong: #cadae9; /* Section rules and table borders. */
+  --control-border: #6b84a3; /* Input, select, checkbox and secondary-button borders: 3.9:1 on white, meets the 3:1 non-text rule. */
+  --focus: #b95512; /* Keyboard focus ring, 3px solid with 2px offset. Already the coming-soon page's focus colour; 4.8:1 on white, 5.5:1 on navy. */
+  --clay: #b95512; /* Warm highlight, used sparingly: 'New', 'Few seats left', the featured-course ribbon. Proposed addition: needs Mumkin's okay. */
+  --clay-text: #9a440c; /* Text inside a `clay-soft` badge (5.6:1). */
+  --clay-soft: #fbeadf; /* Background of warm badges and the featured strip. */
+  --success: #1b7a4c; /* Confirmed booking, payment verified, lesson complete. Always with a tick icon and a word. */
+  --success-soft: #e6f4ec; /* Success alert background (text `success` 4.7:1). */
+  --warning: #8a5a00; /* Payment pending, booking held, deadline near. Always with a clock icon and a word. */
+  --warning-soft: #fdf3dc; /* Warning alert background (text `warning` 5.4:1). */
+  --danger: #b42318; /* Errors, booking released, wrong answer. Always with an icon and a word; lighter than `success` is not relied on. */
+  --danger-soft: #fdecea; /* Error alert background (text `danger` 5.8:1). */
+  --info-soft: #e3f1fa; /* Info alert background (text `accent-text` 5.8:1). */
+  --scrim: rgba(11, 46, 99, 0.6); /* Modal and drawer backdrop. */
+  --shadow-1: 0 1px 2px rgba(11, 56, 130, 0.06), 0 1px 3px rgba(11, 56, 130, 0.08); /* Resting cards on `surface-sky`. */
+  --shadow-2: 0 13px 40px rgba(22, 68, 124, 0.10); /* Card hover, floating badges on hero photos (pitch value). */
+  --shadow-3: 0 30px 90px rgba(11, 46, 99, 0.28); /* Modals, mobile sticky booking bar, drawers. */
+}
+[data-theme="navy"] {
+  --brand: #ffffff;
+  --brand-hover: #e3f1fa;
+  --on-brand: #0b3882;
+  --brand-deep: #072a62;
+  --accent: #7fc3ea;
+  --accent-text: #7fc3ea;
+  --ink: #ffffff;
+  --heading: #ffffff;
+  --ink-muted: #c9ddf0;
+  --ink-subtle: #aac8e7;
+  --surface: #0b3882;
+  --surface-sky: #13539b;
+  --surface-mist: #0f468f;
+  --line: #2a5fa3;
+  --line-strong: #4b7bb8;
+  --control-border: #aac8e7;
+  --focus: #f2a66b;
+  --clay: #f2a66b;
+  --clay-text: #ffd9ba;
+  --clay-soft: #5a3a28;
+  --success: #8fe0b5;
+  --success-soft: #1c4a3a;
+  --warning: #ffd27a;
+  --warning-soft: #4a3a14;
+  --danger: #ffb4a8;
+  --danger-soft: #4a2220;
+  --info-soft: #13539b;
+  --scrim: rgba(4, 20, 48, 0.7);
+}
+:root {
+  --space-1: 4px; /* Icon-to-text gaps. */
+  --space-2: 8px; /* Chip gaps, tight stacks. */
+  --space-3: 12px; /* Button gaps, label-to-input. */
+  --space-4: 16px; /* Card padding on mobile, form field gaps. */
+  --space-5: 20px; /* Mobile page gutter. */
+  --space-6: 24px; /* Card padding on desktop, grid gap. */
+  --space-8: 32px; /* Between card groups, form sections. */
+  --space-10: 40px; /* Desktop page gutter (pitch used 44px; 40 keeps the 4px grid). */
+  --space-12: 48px; /* Heading-to-content in sections. */
+  --space-16: 64px; /* Section padding on mobile. */
+  --space-24: 96px; /* Section padding on desktop (pitch used 118px; tightened for fewer scrolls on phones). */
+  --radius-xs: 2px; /* Book covers, quiz option tiles: the pitch's crisp editorial corner. */
+  --radius-sm: 5px; /* Buttons, inputs, chips' inner elements (coming-soon page value). */
+  --radius-md: 8px; /* Cards, alerts, modals. */
+  --radius-lg: 16px; /* Feature panels, booking module, certificates. */
+  --radius-arch: 320px; /* Top-only arch on hero and profile portraits (`border-radius: radius-arch radius-arch radius-xs radius-xs`): the pitch's signature crop. */
+  --radius-pill: 999px; /* Filter chips, badges, progress bars, avatars. */
+  --container-max: 1280px; /* Content max width (pitch 1320px incl. gutters). */
+  --container-text: 720px; /* Long reading: bios, lesson text, policies. */
+  --bp-sm: 480px; /* Large phones: 2-up chips, side-by-side buttons. */
+  --bp-md: 768px; /* Tablets: 2-column grids, filters become a sidebar from here up. */
+  --bp-lg: 1024px; /* Desktop: 3-column card grids, sticky booking column. */
+  --bp-xl: 1280px; /* Wide: 4-column course and book grids. */
+  --tap-min: 44px; /* Minimum touch target height (WCAG 2.2 asks 24px; 44px keeps thumbs happy). */
+  --z-sticky: 20; /* Sticky header, sticky booking bar. */
+  --z-drawer: 40; /* Filter drawer, mobile menu. */
+  --z-modal: 60; /* Dialogs. */
+  --z-toast: 80; /* Toasts. */
+  --font-heading: "Stack Sans Headline", "Noto Kufi Arabic", Arial, sans-serif;
+  --font-body: "Stack Sans Text", "Noto Naskh Arabic", Arial, sans-serif;
+  --font-notch: "Stack Sans Notch", "Stack Sans Text", Arial, sans-serif;
+  --text-display-xl: 700 64px/68px var(--font-heading); /* Home hero only. Mobile: 40/44. */
+  --text-display: 700 48px/52px var(--font-heading); /* Page heroes (For Business, Course landing). Mobile: 34/38. */
+  --text-h1: 700 40px/46px var(--font-heading); /* Inner page titles, coach name on profile. Mobile: 30/36. */
+  --text-h2: 700 32px/38px var(--font-heading); /* Section headings. Mobile: 26/32. */
+  --text-h3: 700 24px/30px var(--font-heading); /* Card titles in features, course and book titles on detail pages. Mobile: 22/28. */
+  --text-h4: 700 20px/28px var(--font-heading); /* Coach and course card titles, form step titles. */
+  --text-price: 700 24px/28px var(--font-heading); /* Prices in booking module, course enrol panel, book buy box. */
+  --text-body-lg: 400 18px/30px var(--font-body); /* Hero lead, intro paragraphs. Mobile: 17/28. */
+  --text-body: 400 16px/26px var(--font-body); /* Default copy. Never smaller than 16px for form inputs (stops iOS zoom). */
+  --text-body-sm: 400 14px/22px var(--font-body); /* Card meta, table cells, helper text. */
+  --text-label: 600 14px/20px var(--font-body); /* Form labels, button text, tabs, chips. */
+  --text-caption: 400 13px/20px var(--font-body); /* Fine print, timestamps, legal notes. Minimum size anywhere. */
+  --text-eyebrow: 700 12px/16px var(--font-notch); /* Uppercase kicker above section headings, with the 22px rule before it (from the coming-soon page). In `accent-text`. */
+  --text-badge: 700 12px/16px var(--font-notch); /* Badges and tags, uppercase. */
+}
+.display-xl {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.display {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.h1 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.h4 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.price {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-notch);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+}
+.badge {
+  font-family: var(--font-notch);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
