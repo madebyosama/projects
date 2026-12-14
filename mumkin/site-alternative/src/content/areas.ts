@@ -24,7 +24,7 @@ export const areas: Area[] = [
     heading: 'The top can be a lonely place to think.',
     situations: ['You’ve stepped into a bigger role and the old ways aren’t working.', 'Big decisions keep landing on your desk with no one to think them through with.', 'You want your team to step up, not wait for you.'],
     outcomes: ['Get clear on priorities and the decisions that matter most', 'Lead change with confidence', 'Build the leadership presence your role needs'],
-    related: [{ label: 'Leading by Coaching course', href: '/courses/leading-by-coaching' }, { label: 'Coaching for organisations', href: '/for-business' }],
+    related: [{ label: 'Leading by Coaching workshop', href: '/workshops/leading-by-coaching' }, { label: 'Coaching for organisations', href: '/for-business' }],
   },
   {
     slug: 'leadership', name: 'Leadership development', short: 'Leadership', icon: 'users',
@@ -32,7 +32,7 @@ export const areas: Area[] = [
     heading: 'Lead people, not just tasks.',
     situations: ['You were promoted for being good at the work, now you lead people who do it.', 'Feedback conversations feel awkward.', 'You spend your day firefighting instead of developing your team.'],
     outcomes: ['Have clear, honest conversations', 'Coach your team instead of fixing everything yourself', 'Build a leadership style that is yours'],
-    related: [{ label: 'Leading by Coaching course', href: '/courses/leading-by-coaching' }],
+    related: [{ label: 'Leading by Coaching workshop', href: '/workshops/leading-by-coaching' }],
   },
   {
     slug: 'business', name: 'Business & entrepreneurship', short: 'Business', icon: 'chart',
@@ -54,7 +54,7 @@ export const areas: Area[] = [
     heading: 'Stop second-guessing yourself.',
     situations: ['You know what you want but something stops you starting.', 'You compare yourself to others and come up short.', 'Setbacks knock you further than they should.'],
     outcomes: ['Spot and shift unhelpful beliefs', 'Set goals that feel like yours', 'Build confidence through small, real wins'],
-    related: [{ label: 'Empower Yourself to Succeed course', href: '/courses/empower-yourself-to-succeed' }, { label: 'The Journey to Excellence', href: '/books/the-journey-to-excellence' }],
+    related: [{ label: 'Empower Yourself to Succeed workshop', href: '/workshops/empower-yourself-to-succeed' }, { label: 'The Journey to Excellence', href: '/books/the-journey-to-excellence' }],
   },
   {
     slug: 'life-transitions', name: 'Life transitions', short: 'Life transitions', icon: 'path',
@@ -84,7 +84,7 @@ export const areas: Area[] = [
     heading: 'Parenting is hard. You don’t have to do it alone.',
     situations: ['You’re a new mother adjusting to a completely different life.', 'You want to stay calm instead of reacting.', 'Screens and busy schedules are pulling your family apart.'],
     outcomes: ['Adjust to motherhood with confidence', 'Set boundaries without losing connection', 'Raise children who take responsibility'],
-    related: [{ label: 'Intelligent Parenting course', href: '/courses/intelligent-parenting' }, { label: 'Tarbiyat ke Jadeed Usloob (Urdu)', href: '/books/tarbiyat-ke-jadeed-usloob' }],
+    related: [{ label: 'Intelligent Parenting workshop', href: '/workshops/intelligent-parenting' }, { label: 'Tarbiyat ke Jadeed Usloob (Urdu)', href: '/books/tarbiyat-ke-jadeed-usloob' }],
   },
   {
     slug: 'wellbeing', name: 'Emotional wellbeing', short: 'Wellbeing', icon: 'leaf',

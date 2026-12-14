@@ -29,8 +29,8 @@ const faq: [string, [string, string][]][] = [
     ['When is my booking confirmed?', 'As soon as we’ve matched your payment. You’ll get an email with your meeting link and a calendar invite.'],
     ['Can my company pay?', 'Yes. Ask us for a consultation and we’ll arrange coaching and invoicing for your team.'],
   ]],
-  ['Courses and books', [
-    ['Are courses live or recorded?', 'Current courses are live online sessions on Saturdays, with a certificate when you complete them. Recorded courses are planned.'],
+  ['Workshops and books', [
+    ['Are workshops live or recorded?', 'Current workshops are live online sessions on Saturdays, with a certificate when you complete them. Recorded workshops are planned.'],
     ['How do I buy a book?', 'Each book page has a button to the publisher’s shop, which sets the price and delivery.'],
   ]],
 ];

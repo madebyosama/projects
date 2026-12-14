@@ -124,10 +124,6 @@ export function NotSure() {
 
 export function Cover({ b }: { b: Book }) {
   return (
-    <div className={`mk-cover ${b.tone}`} lang={b.language === 'Urdu' ? 'ur-Latn' : undefined}>
-      <span className="brandline">Mumkin · Books</span>
-      <span className="title">{b.title}</span>
-      <span className="brandline">{b.author}</span>
-    </div>
+    <div className="mk-cover photo"><img src={`/images/books/${b.slug}.webp`} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" /></div>
   );
 }

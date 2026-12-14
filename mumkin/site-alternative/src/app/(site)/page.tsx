@@ -7,7 +7,7 @@ import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import Video from '@/components/Video';
 import { site } from '@/content/site';
-import { AreaTile, ClosingBand, SectionHead } from '@/components/blocks';
+import { AreaTile, ClosingBand, Cover, SectionHead } from '@/components/blocks';
 // Hero concepts A–C are hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
 import ConceptD from '@/components/hero-examples/concept-d/ConceptD'; // pitch-inspired hero, shown above the current one for review
@@ -185,17 +185,17 @@ export default function Home() {
 
       <section className="section sky">
         <div className="wrap">
-          <SectionHead eyebrow="Ways to keep growing" title="Keep growing between sessions" text="Live online courses and books from Mumkin coaches."
-            action={<span style={{ display: 'flex', gap: 24 }}><Link className="arrow-link" href="/courses">All courses <Icon name="arrow" className="mk-flip" /></Link><Link className="arrow-link" href="/books">All books <Icon name="arrow" className="mk-flip" /></Link></span>} />
+          <SectionHead eyebrow="Ways to keep growing" title="Keep growing between sessions" text="Live online workshops and books from Mumkin coaches."
+            action={<span style={{ display: 'flex', gap: 24 }}><Link className="arrow-link" href="/workshops">All workshops <Icon name="arrow" className="mk-flip" /></Link><Link className="arrow-link" href="/books">All books <Icon name="arrow" className="mk-flip" /></Link></span>} />
           <div className="learn-grid">
             {[courses[0], courses[2]].map((c) => (
-              <Link key={c.slug} href={`/courses/${c.slug}`} className="learn-card">
+              <Link key={c.slug} href={`/workshops/${c.slug}`} className="learn-card">
                 <div className="media"><span className={`mk-art ${c.art}`}><span className="t">{c.title}</span></span></div>
-                <div className="body"><span className="kind">Course · 4 Saturdays · Online</span><h3>{c.heading}</h3><p>{c.forWho}</p></div>
+                <div className="body"><span className="kind">Workshop · 4 Saturdays · Online</span><h3>{c.heading}</h3><p>{c.forWho}</p></div>
               </Link>
             ))}
             <Link href={`/books/${jte.slug}`} className="learn-card">
-              <div className="media bookmedia"><div className="mk-cover"><span className="brandline">Mumkin · Books</span><span className="title">{jte.title}</span><span className="brandline">{jte.author}</span></div></div>
+              <div className="media bookmedia"><Cover b={jte} /></div>
               <div className="body"><span className="kind">Book · by Muhammad Umair Akram</span><h3>True coaching stories of people who faced their fears, and changed.</h3></div>
             </Link>
           </div>

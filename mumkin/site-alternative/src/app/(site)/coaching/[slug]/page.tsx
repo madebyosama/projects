@@ -71,7 +71,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             <div className="card-grid">
               {a.related.map((r) => (
                 <Link key={r.href} href={r.href} className="card" style={{ textDecoration: 'none' }}>
-                  <span className="ic"><Icon name={r.href.startsWith('/books') ? 'book' : r.href.startsWith('/courses') ? 'users' : 'briefcase'} /></span>
+                  <span className="ic"><Icon name={r.href.startsWith('/books') ? 'book' : r.href.startsWith('/workshops') ? 'users' : 'briefcase'} /></span>
                   <h3>{r.label}</h3><span className="arrow-link">Take a look <Icon name="arrow" className="mk-flip" /></span>
                 </Link>
               ))}

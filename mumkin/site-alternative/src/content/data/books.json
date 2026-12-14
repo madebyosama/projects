@@ -26,7 +26,7 @@
     "tone": "c2",
     "next": {
       "label": "Empower Yourself to Succeed",
-      "href": "/courses/empower-yourself-to-succeed"
+      "href": "/workshops/empower-yourself-to-succeed"
     }
   },
   {
@@ -41,7 +41,7 @@
     "tone": "",
     "next": {
       "label": "Empower Yourself to Succeed",
-      "href": "/courses/empower-yourself-to-succeed"
+      "href": "/workshops/empower-yourself-to-succeed"
     }
   },
   {
@@ -56,7 +56,7 @@
     "tone": "c2",
     "next": {
       "label": "Empower Yourself to Succeed",
-      "href": "/courses/empower-yourself-to-succeed"
+      "href": "/workshops/empower-yourself-to-succeed"
     }
   },
   {
@@ -70,8 +70,8 @@
     "shop": "Gufhtugu",
     "tone": "",
     "next": {
-      "label": "Intelligent Parenting course",
-      "href": "/courses/intelligent-parenting"
+      "label": "Intelligent Parenting workshop",
+      "href": "/workshops/intelligent-parenting"
     }
   }
 ]

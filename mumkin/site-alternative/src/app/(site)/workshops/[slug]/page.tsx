@@ -26,7 +26,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section className="page-hero sky">
         <div className="wrap split" style={{ alignItems: 'center' }}>
           <div>
-            <Crumbs items={[['Home', '/'], ['Courses', '/courses'], [c.title]]} />
+            <Crumbs items={[['Home', '/'], ['Workshops', '/workshops'], [c.title]]} />
             <span className="mk-eyebrow">{c.title}</span>
             <h1 className="mk-h display">{c.heading}</h1>
             <p className="lead"><b>For:</b> {c.forWho}</p>

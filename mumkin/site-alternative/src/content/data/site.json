@@ -46,8 +46,8 @@
       "href": "/for-business"
     },
     {
-      "label": "Courses",
-      "href": "/courses"
+      "label": "Workshops",
+      "href": "/workshops"
     },
     {
       "label": "Books",
@@ -101,8 +101,8 @@
       "title": "Learn",
       "links": [
         {
-          "label": "Courses",
-          "href": "/courses"
+          "label": "Workshops",
+          "href": "/workshops"
         },
         {
           "label": "Books",

@@ -7,7 +7,7 @@ import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Contact Mumkin | Islamabad, Riyadh & Online',
-  description: 'Questions about coaching, courses or working with Mumkin? Send us a message and we’ll get back to you quickly.',
+  description: 'Questions about coaching, workshops or working with Mumkin? Send us a message and we’ll get back to you quickly.',
 };
 
 export default function Contact() {
@@ -30,7 +30,7 @@ export default function Contact() {
               { name: 'name', label: 'Full name', autoComplete: 'name' },
               { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
               { name: 'phone', label: 'Phone or WhatsApp', type: 'tel', optional: true, autoComplete: 'tel' },
-              { name: 'about', label: 'I’m asking about', type: 'select', options: ['Coaching for myself', 'Coaching for my organisation', 'A course', 'A book', 'Joining as a coach', 'Something else'] },
+              { name: 'about', label: 'I’m asking about', type: 'select', options: ['Coaching for myself', 'Coaching for my organisation', 'A workshop', 'A book', 'Joining as a coach', 'Something else'] },
               { name: 'message', label: 'Your message', type: 'textarea' },
             ]} />
           <div style={{ display: 'grid', gap: 24 }}>

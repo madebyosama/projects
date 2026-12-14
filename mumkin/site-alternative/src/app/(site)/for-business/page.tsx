@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const offers = [
   ['briefcase', 'Executive coaching', 'One-to-one coaching for senior leaders, confidential and goal-based.'],
   ['target', 'Stakeholder Centered Coaching', 'The Marshall Goldsmith method for lasting behaviour change, with input from the leader’s colleagues.'],
-  ['users', 'Leadership development', 'Coaching and the Leading by Coaching course for managers.'],
+  ['users', 'Leadership development', 'Coaching and the Leading by Coaching workshop for managers.'],
   ['chat', 'Team coaching and workshops', 'Team Effectiveness, Engage Smart and Lead SMART workshops for teams that need to work better together.'],
   ['heart', 'Emotional intelligence assessment', 'Measure emotional intelligence for a leader or a whole team with the EQ-i 2.0, then build a plan to develop it.'],
   ['path', 'Agile and change management coaching', 'Help teams adapt, and make change stick.'],

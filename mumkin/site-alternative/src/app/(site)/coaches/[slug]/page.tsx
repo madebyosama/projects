@@ -61,7 +61,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
             <a href="#about">About</a><a href="#areas">Areas</a><a href="#training">Training</a><a href="#sessions">How sessions work</a>
             {myQuotes.length > 0 && <a href="#reviews">Client words</a>}
             {myVideos.length > 0 && <a href="#videos">Videos</a>}
-            {(myBooks.length > 0 || myCourses.length > 0) && <a href="#learn">Books and courses</a>}
+            {(myBooks.length > 0 || myCourses.length > 0) && <a href="#learn">Books and workshops</a>}
             <a href="#book">Availability</a>
           </nav>
         </div>
@@ -127,11 +127,11 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
             )}
             {(myBooks.length > 0 || myCourses.length > 0) && (
               <section id="learn">
-                <h2 className="mk-h h2">Books and courses by {first}</h2>
+                <h2 className="mk-h h2">Books and workshops by {first}</h2>
                 <div className="card-grid">
                   {myCourses.map((x) => (
-                    <Link key={x.slug} href={`/courses/${x.slug}`} className="card" style={{ textDecoration: 'none' }}>
-                      <span className="ic"><Icon name="users" /></span><h3>{x.title}</h3><p>Course · 4 Saturdays · Online</p>
+                    <Link key={x.slug} href={`/workshops/${x.slug}`} className="card" style={{ textDecoration: 'none' }}>
+                      <span className="ic"><Icon name="users" /></span><h3>{x.title}</h3><p>Workshop · 4 Saturdays · Online</p>
                     </Link>
                   ))}
                   {myBooks.map((b) => (
