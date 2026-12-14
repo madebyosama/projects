@@ -1,0 +1,445 @@
+{
+  "name": "Mumkin",
+  "tagline": "What’s next is possible",
+  "footerLine": "Coaching for people and organisations in Pakistan, Saudi Arabia and online. What’s next is possible.",
+  "email": "info@mumkin.co",
+  "phone": "+92 333 5153102",
+  "offices": [
+    {
+      "city": "Islamabad",
+      "address": "#13, Ground Floor, The Jinnah Center, Jinnah Garden 1"
+    },
+    {
+      "city": "Riyadh",
+      "address": "Coaches based in Riyadh"
+    }
+  ],
+  "social": [
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/mumkincoaching"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mumkincoaching"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/mumkincoaching"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCnZKOQlYoDNtJUSp0hBZ5BQ"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Our coaches",
+      "href": "/coaches"
+    },
+    {
+      "label": "Coaching",
+      "href": "/coaching"
+    },
+    {
+      "label": "For organisations",
+      "href": "/for-business"
+    },
+    {
+      "label": "Workshops",
+      "href": "/workshops"
+    },
+    {
+      "label": "Books",
+      "href": "/books"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": [
+    {
+      "title": "Coaching",
+      "links": [
+        {
+          "label": "Find a coach",
+          "href": "/coaches"
+        },
+        {
+          "label": "Find my match",
+          "href": "/match"
+        },
+        {
+          "label": "Coaching areas",
+          "href": "/coaching"
+        },
+        {
+          "label": "Stories",
+          "href": "/stories"
+        }
+      ]
+    },
+    {
+      "title": "Organisations",
+      "links": [
+        {
+          "label": "For organisations",
+          "href": "/for-business"
+        },
+        {
+          "label": "Request a consultation",
+          "href": "/for-business#consultation"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        {
+          "label": "Workshops",
+          "href": "/workshops"
+        },
+        {
+          "label": "Books",
+          "href": "/books"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ]
+    },
+    {
+      "title": "Mumkin",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Become a coach",
+          "href": "/become-a-coach"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "AOLTgqxOPvw",
+      "title": "The time quadrant, explained",
+      "length": "5 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "2A04fn0Sfig",
+      "title": "Dealing with anger and parenting without guilt",
+      "length": "48 min",
+      "coaches": [
+        "hina-farhan",
+        "zoia-asif"
+      ]
+    },
+    {
+      "id": "Hc8-q-kVSdc",
+      "title": "Stress management strategies",
+      "length": "57 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "ESn8fftxWqQ",
+      "title": "Small habits lead to big change",
+      "length": "4 min",
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "Grbrnb-8XIQ",
+      "title": "How procrastination holds women back, and what to do about it",
+      "length": "53 min",
+      "coaches": [
+        "zoia-asif"
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "id": "Fx-P6T8Ehcc",
+      "title": "What is a successful mindset?",
+      "areas": [
+        "mindset"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "LyBzWYc6otA",
+      "title": "Understanding children beyond their behaviour",
+      "areas": [
+        "parenting"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "Q9IAg3iq1ro",
+      "title": "What parenting teaches us about ourselves",
+      "areas": [
+        "parenting"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "B7aFqNHdWL4",
+      "title": "Workplace accountability and team performance",
+      "areas": [
+        "leadership",
+        "teams"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "8JOysllEe6U",
+      "title": "How can you work on your self-awareness?",
+      "areas": [
+        "leadership",
+        "mindset"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "4f5N-i6VgtU",
+      "title": "Anger can ruin relationships",
+      "areas": [
+        "wellbeing",
+        "parenting"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "5CcmVGXVOeo",
+      "title": "Responsibility vs commitment",
+      "areas": [
+        "leadership",
+        "performance"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "0lOajBmUloI",
+      "title": "Turning family priorities into daily habits",
+      "areas": [
+        "parenting"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "QB_lEVCqLq0",
+      "title": "Raising accountable children",
+      "areas": [
+        "parenting"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "ZOHZJ2Lr0mQ",
+      "title": "What does a structured day look like?",
+      "areas": [
+        "performance"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "XbGW0LWlJEA",
+      "title": "Jump-start your day",
+      "areas": [
+        "performance"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "gMola2cDalI",
+      "title": "Personal growth begins with understanding",
+      "areas": [
+        "mindset",
+        "life-transitions"
+      ],
+      "coaches": [
+        "nayyer-abdul-rab"
+      ]
+    },
+    {
+      "id": "r4BBb-WrRCg",
+      "title": "Coach and coachee: a long-term relationship",
+      "areas": [
+        "executive"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "YASCMEfL2V4",
+      "title": "Active listening, a key coaching skill",
+      "areas": [
+        "teams",
+        "leadership"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "XXc1PuQKOvs",
+      "title": "Want to achieve your goals?",
+      "areas": [
+        "performance",
+        "leadership"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "r4kD2Jy26aY",
+      "title": "Training vs coaching",
+      "areas": [
+        "executive",
+        "teams"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "6u1Z6VPYi3U",
+      "title": "Transform your life",
+      "areas": [
+        "life-transitions"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "eJpkVPEYn4g",
+      "title": "The meaning of success",
+      "areas": [
+        "mindset"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "CS1G7wTLWPk",
+      "title": "How to grow in your career",
+      "areas": [
+        "career"
+      ],
+      "coaches": [
+        "faisal-yasin-khan"
+      ]
+    },
+    {
+      "id": "ImTgvPb1EAE",
+      "title": "More success and less stress starts with planning your time",
+      "areas": [
+        "performance"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "h4yhFUHPYBE",
+      "title": "What is strategy?",
+      "areas": [
+        "business",
+        "executive"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "IDP9Rd_-7wc",
+      "title": "The best time frame to achieve any goal",
+      "areas": [
+        "performance"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "XZJsW8W-008",
+      "title": "Why some people reach their goals and others don’t",
+      "areas": [
+        "performance",
+        "mindset"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "9z5uhGp5IA8",
+      "title": "What makes people successful? (Urdu)",
+      "areas": [
+        "mindset"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "UfvqOSkMdE0",
+      "title": "What is success? (Urdu)",
+      "areas": [
+        "mindset",
+        "life-transitions"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "H9uQhafXIAA",
+      "title": "How to value time (Urdu)",
+      "areas": [
+        "performance"
+      ],
+      "coaches": []
+    },
+    {
+      "id": "YXSd5xtQoU4",
+      "title": "The difference between therapy and coaching",
+      "areas": [
+        "wellbeing"
+      ],
+      "coaches": []
+    }
+  ]
+}

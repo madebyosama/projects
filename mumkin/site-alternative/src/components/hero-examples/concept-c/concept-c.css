@@ -1,0 +1,15 @@
+/* Hero example C */
+.hc-c { background: var(--brand-deep); color: #fff; overflow: hidden; isolation: isolate; }
+.hc-c-photo { position: absolute; inset: 0 0 0 auto; inline-size: 48%; block-size: 100%; object-fit: cover; z-index: -1; opacity: .55; mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.hc-c .hc-title { color: #fff; }
+.hc-c .lead { color: #c9ddf0; max-inline-size: 52ch; }
+.hc-c-inner { position: relative; }
+.hc-c-quote { margin: var(--space-8) 0; padding-inline-start: var(--space-5); border-inline-start: 3px solid var(--accent); max-inline-size: 52ch; }
+.hc-c-quote blockquote { margin: 0; font: 700 22px/30px var(--font-heading); color: #fff; }
+.hc-c-quote figcaption { margin-block-start: var(--space-2); color: #c9ddf0; font-size: 14px; }
+.hc-c-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.hc-c-next { display: inline-flex; gap: 12px; align-items: center; margin: 0; min-block-size: 56px; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #fff; text-decoration: none; }
+.hc-c-next b { display: block; font-size: 15px; }
+.hc-c-next small { display: block; color: #c9ddf0; font-size: 13px; }
+a.hc-c-next:hover { background: rgba(255,255,255,.14); }
+@media (max-width: 1023px) { .hc-c-photo { inline-size: 100%; opacity: .18; mask-image: none; } }
