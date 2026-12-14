@@ -3,8 +3,6 @@ import { Stack_Sans_Headline, Stack_Sans_Text, Stack_Sans_Notch } from 'next/fon
 import '@/styles/tokens.css';
 import '@/styles/components.css';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 const head = Stack_Sans_Headline({ weight: ['700'], subsets: ['latin'], variable: '--ff-head' });
 const text = Stack_Sans_Text({ weight: ['400', '600'], subsets: ['latin'], variable: '--ff-text' });
@@ -20,11 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${head.variable} ${text.variable} ${notch.variable}`}>
       <body>
-        <a href="#main" className="skip">Skip to content</a>
-        <div className="preview-bar" role="note">Preview: sample prices and bank details. Do not send money.</div>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

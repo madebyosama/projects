@@ -1,7 +1,7 @@
 // Run: node --test src/lib/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBooking, fmt, makeRef, openSlots, parseSlots } from './booking.ts';
+import { addSlots, checkBooking, fmt, makeRef, openSlots } from './booking.ts';
 
 const form = (o) => { const fd = new FormData(); for (const [k, v] of Object.entries(o)) fd.set(k, v); return fd; };
 const ok = { type: 'free', at: '2030-01-08T16:00', tz: 'PKT', name: 'Ayesha Khan', email: 'a@x.pk', phone: '+92 300 1234567', country: 'Pakistan' };
@@ -19,8 +19,12 @@ test('open slots skip past, booked and malformed times; cancelled bookings free 
   assert.deepEqual(openSlots(avail, bookings, 'a', now), ['2030-01-08T16:00']);
 });
 
-test('availability text: both separators accepted, bad lines reported', () => {
-  assert.deepEqual(parseSlots('2030-01-09 10:00\n2030-01-08T16:00\n\n2030-13-01 10:00\ntomorrow'), { slots: ['2030-01-08T16:00', '2030-01-09T10:00'], bad: ['2030-13-01 10:00', 'tomorrow'] });
+test('adding times: weekly repeats, no duplicates, bad input ignored', () => {
+  const s = addSlots(['2030-01-08T16:00'], '2030-01-08', ['16:00', '10:00', '25:00'], 3);
+  assert.deepEqual(s, ['2030-01-08T10:00', '2030-01-08T16:00', '2030-01-15T10:00', '2030-01-15T16:00', '2030-01-22T10:00', '2030-01-22T16:00']);
+  assert.deepEqual(addSlots([], '2030-02-26', ['09:00'], 2), ['2030-02-26T09:00', '2030-03-05T09:00']); // across a month end
+  assert.deepEqual(addSlots([], 'nope', ['09:00'], 4), []);
+  assert.equal(addSlots([], '2030-01-01', ['09:00'], 99).length, 12);
 });
 
 test('booking form is checked on the server', () => {

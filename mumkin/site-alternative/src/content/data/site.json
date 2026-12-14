@@ -16,15 +16,15 @@
   ],
   "nav": [
     {
-      "label": "Coaches",
+      "label": "Our coaches",
       "href": "/coaches"
     },
     {
-      "label": "Coaching areas",
+      "label": "Coaching",
       "href": "/coaching"
     },
     {
-      "label": "For Business",
+      "label": "For organisations",
       "href": "/for-business"
     },
     {
@@ -70,7 +70,7 @@
       "title": "Organisations",
       "links": [
         {
-          "label": "For Business",
+          "label": "For organisations",
           "href": "/for-business"
         },
         {

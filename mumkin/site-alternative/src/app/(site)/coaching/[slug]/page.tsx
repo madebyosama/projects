@@ -25,7 +25,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <section className="page-hero sky">
         <div className="wrap split" style={{ alignItems: 'center' }}>
           <div>
-            <Crumbs items={[['Home', '/'], ['Coaching areas', '/coaching'], [a.name]]} />
+            <Crumbs items={[['Home', '/'], ['Coaching', '/coaching'], [a.name]]} />
             <span className="mk-eyebrow">{a.name}</span>
             <h1 className="mk-h display">{a.heading}</h1>
             <p className="lead">{a.line}</p>

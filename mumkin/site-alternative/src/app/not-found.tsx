@@ -1,8 +1,13 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export default function NotFound() {
   return (
+    <>
+    <Header />
+    <main id="main">
     <section className="section match-page">
       <div className="wrap" style={{ maxInlineSize: 720 }}>
         <span className="mk-eyebrow">Page not found</span>
@@ -14,5 +19,8 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </main>
+    <Footer />
+    </>
   );
 }

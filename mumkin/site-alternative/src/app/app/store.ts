@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
+import { connection } from 'next/server';
 import { areas } from '@/content/areas';
 import type { Choices, Json } from '@/lib/cms';
 
@@ -46,6 +47,7 @@ export const labels: Record<string, string> = {
 const token = () => createHash('sha256').update(`mumkin-cms:${process.env.CMS_PASSWORD}`).digest();
 export const passwordOk = (p: string) => !!process.env.CMS_PASSWORD && timingSafeEqual(createHash('sha256').update(`mumkin-cms:${p}`).digest(), token());
 export async function signedIn() {
+  await connection(); // staff pages read the clock and files: always render per request
   const c = (await cookies()).get('mk_cms')?.value ?? '';
   return !!process.env.CMS_PASSWORD && /^[0-9a-f]{64}$/.test(c) && timingSafeEqual(Buffer.from(c, 'hex'), token());
 }

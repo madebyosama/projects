@@ -35,12 +35,15 @@ export function openSlots(available: string[], bookings: Booking[], coach: strin
   return [...new Set(available)].filter((s) => isSlot(s) && slotTime(s) > now && !held.has(s)).sort();
 }
 
-// "2026-12-16 16:00" or "2026-12-16T16:00", one per line → valid slots; bad lines are reported, not dropped silently.
-export function parseSlots(text: string) {
-  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-  const slots = lines.map((l) => l.replace(' ', 'T'));
-  const bad = lines.filter((_, i) => !isSlot(slots[i]));
-  return { slots: [...new Set(slots.filter(isSlot))].sort(), bad };
+// Today's date in Pakistan, e.g. "2026-12-14": the earliest day staff can open times on.
+export const todayPkt = () => new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
+
+// Add times on a date, optionally the same weekday for the next weeks. Bad input adds nothing.
+export function addSlots(existing: string[], date: string, times: string[], weeks: number) {
+  const start = Date.parse(`${date}T00:00:00Z`);
+  const add = Number.isNaN(start) ? [] : Array.from({ length: Math.min(Math.max(weeks, 1), 12) }, (_, w) =>
+    new Date(start + w * 7 * 86_400_000).toISOString().slice(0, 10)).flatMap((d) => times.map((t) => `${d}T${t}`)).filter(isSlot);
+  return [...new Set([...existing, ...add])].sort();
 }
 
 const cap = (v: FormDataEntryValue | null, n: number) => String(v ?? '').trim().slice(0, n);

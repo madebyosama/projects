@@ -70,7 +70,7 @@ function Field({ node, path, name, value, ch }: { node: Node; path: string; name
 
 export default async function Edit({ params, searchParams }: { params: Promise<{ name: string; item: string }>; searchParams: Promise<{ error?: string; saved?: string }> }) {
   const [{ name, item }, q] = await Promise.all([params, searchParams]);
-  if (!(await signedIn())) redirect('/app');
+  if (!(await signedIn())) redirect('/login');
   if (!(name in collections)) notFound();
   const data = read(name);
   const list = Array.isArray(data) ? data : null;
@@ -83,7 +83,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
   return (
     <section className="section tight">
       <div className="wrap" style={{ maxInlineSize: 860 }}>
-        <Link href={`/app#${name}`} className="mk-btn text sm">← {collections[name]}</Link>
+        <Link href={`/app/content#${name}`} className="mk-btn text sm">← {collections[name]}</Link>
         <h1 className="mk-h h2" style={{ marginBlock: '12px 24px' }}>{title}</h1>
         {q.saved && <p className="mk-badge success" role="status" style={{ marginBlockEnd: 16 }}>Saved</p>}
         {q.error && <p className="mk-error" role="alert" style={{ marginBlockEnd: 16 }}>{q.error}</p>}

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Bookings · Mumkin app' };
 const badge: Record<Status, string> = { 'payment-sent': 'warning', 'awaiting-payment': 'clay', confirmed: 'success', cancelled: 'plain' };
 
 export default async function Bookings({ searchParams }: { searchParams: Promise<{ status?: string; past?: string }> }) {
-  if (!(await signedIn())) redirect('/app');
+  if (!(await signedIn())) redirect('/login');
   const q = await searchParams;
   const past = q.past === '1';
   const list = (await getBookings())

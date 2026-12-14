@@ -11,7 +11,7 @@ export const instant = false; // per-request login check
 export const metadata: Metadata = { title: 'Booking · Mumkin app' };
 
 export default async function BookingDetail({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ saved?: string }> }) {
-  if (!(await signedIn())) redirect('/app');
+  if (!(await signedIn())) redirect('/login');
   const [{ ref }, q] = await Promise.all([params, searchParams]);
   const b = await getBooking(ref);
   if (!b) notFound();

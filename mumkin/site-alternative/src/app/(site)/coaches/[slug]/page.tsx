@@ -32,7 +32,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
     <>
       <section className="profile-hero">
         <div className="wrap">
-          <Crumbs items={[['Home', '/'], ['Coaches', '/coaches'], [c.name]]} />
+          <Crumbs items={[['Home', '/'], ['Our coaches', '/coaches'], [c.name]]} />
           <div className="mk-profile" style={{ marginBlockStart: 24 }}>
             <div className="mk-arch"><Portrait coach={c} /></div>
             <div className="info">

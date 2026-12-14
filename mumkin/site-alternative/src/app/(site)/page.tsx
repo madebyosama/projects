@@ -6,6 +6,9 @@ import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
 import { AreaTile, ClosingBand, SectionHead } from '@/components/blocks';
+// Hero concepts A–C are hidden; uncomment this import and <HeroExamples /> below to show them again.
+// import HeroExamples from '@/components/hero-examples';
+import ConceptD from '@/components/hero-examples/concept-d/ConceptD'; // pitch-inspired hero, shown above the current one for review
 
 // A different coach (with a photo) on each page load; the rest of the page stays prerendered.
 const pickHero = () => { const withPhoto = coaches.filter((c) => c.photo); return withPhoto[Math.floor(Math.random() * withPhoto.length)]; };
@@ -31,6 +34,8 @@ export default function Home() {
 
   return (
     <>
+      {/* <HeroExamples /> */}
+      <ConceptD />
       <section className="home-hero">
         <div className="wrap">
           <div className="mk-hero mk-ring-deco">
@@ -70,7 +75,7 @@ export default function Home() {
               <span className="num">02 / For your organisation</span>
               <h3 className="mk-h h3">Grow together.</h3>
               <p>Executive, leadership and team coaching for the people shaping your business.</p>
-              <span className="arrow-link">For Business <Icon name="arrow" className="mk-flip" /></span>
+              <span className="arrow-link">For organisations <Icon name="arrow" className="mk-flip" /></span>
             </Link>
             <Link className="mk-path" href="/become-a-coach">
               <span className="num">03 / For coaches</span>
