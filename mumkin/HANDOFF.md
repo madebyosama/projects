@@ -1,5 +1,7 @@
 # Mumkin website: handoff
 
+> **The site is built:** [`site/`](site/) (Figma design with Payload CMS; its README covers how to run it and everything that was done). The earlier design is in [`site-alternative/`](site-alternative/).
+
 > **Out of date. The current plan is [`plan/HANDOFF.md`](plan/HANDOFF.md):** start at "First preview plan". Since this file was written, the platform has moved to Next.js on Vercel, and books now link to Gufhtugu. Everything under "Still to plan" below has been planned.
 
 Starting point for planning the new site. Facts and direction only. The detailed planning docs come later (see [Still to plan](#still-to-plan)).
