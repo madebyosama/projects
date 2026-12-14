@@ -38,6 +38,8 @@ export default function Directory({ intro }: { intro: React.ReactNode }) {
   const [sheet, setSheet] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
+  // rAF: the table only exists after React commits the state change
+  const showTable = () => { setShowCompare(true); requestAnimationFrame(() => { const t = document.getElementById('compare'); t?.scrollIntoView({ block: 'start' }); t?.focus({ preventScroll: true }); }); };
 
   const q = params.get('q') ?? '';
   const sort = params.get('sort') ?? 'soonest';
@@ -161,13 +163,13 @@ export default function Directory({ intro }: { intro: React.ReactNode }) {
                 <span>{picked.length} {picked.length === 1 ? 'coach' : 'coaches'} selected to compare (up to 3)</span>
                 <span style={{ display: 'flex', gap: 12 }}>
                   <button className="linkbtn" style={{ color: '#fff' }} onClick={() => { setPicked([]); setShowCompare(false); }}>Clear</button>
-                  <button className="mk-btn sm" disabled={picked.length < 2} onClick={() => setShowCompare(true)}>Compare coaches</button>
+                  <button className="mk-btn sm" disabled={picked.length < 2} onClick={showTable}>Compare coaches</button>
                 </span>
               </div>
             )}
 
             {showCompare && compared.length > 1 && (
-              <div className="compare-table-wrap">
+              <div id="compare" className="compare-table-wrap" tabIndex={-1} aria-label="Coach comparison" role="region">
                 <table className="mk-compare">
                   <thead>
                     <tr><th scope="col"><span className="sr-only">Detail</span></th>

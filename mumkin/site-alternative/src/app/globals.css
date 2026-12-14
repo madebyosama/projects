@@ -246,7 +246,7 @@ ul { margin: 0; }
 }
 .compare-tray { position: sticky; inset-block-end: 16px; z-index: var(--z-sticky); margin-block-start: var(--space-6); justify-content: space-between; flex-wrap: wrap; }
 .compare-tray .mk-btn { background: #fff; color: var(--brand); border-color: #fff; }
-.compare-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); margin-block-start: var(--space-6); background: #fff; }
+.compare-table-wrap { scroll-margin-block-start: 120px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); margin-block-start: var(--space-6); background: #fff; }
 .mk-empty { inline-size: auto; }
 
 /* profile */
