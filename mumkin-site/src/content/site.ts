@@ -10,18 +10,16 @@ export const site = {
     { city: 'Riyadh', address: 'Coaches based in Riyadh' },
   ],
   nav: [
-    { label: 'Coaches', href: '/coaches' },
+    { label: 'Find a coach', href: '/coaches' },
     { label: 'Coaching areas', href: '/coaching' },
-    { label: 'For Business', href: '/for-business' },
+    { label: 'For organisations', href: '/for-business' },
     { label: 'Courses', href: '/courses' },
     { label: 'Books', href: '/books' },
     { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
   ],
   footer: [
-    { title: 'Coaching', links: [['Find a coach', '/coaches'], ['Find my match', '/match'], ['Coaching areas', '/coaching'], ['Stories', '/stories']] },
-    { title: 'Organisations', links: [['For Business', '/for-business'], ['Request a consultation', '/for-business#consultation']] },
-    { title: 'Learn', links: [['Courses', '/courses'], ['Books', '/books'], ['FAQ', '/faq']] },
-    { title: 'Mumkin', links: [['About', '/about'], ['Become a coach', '/become-a-coach'], ['Contact', '/contact']] },
+    { title: 'Coaching', links: [['Find a coach', '/coaches'], ['Find my coach', '/match'], ['Coaching areas', '/coaching'], ['Services', '/services']] },
+    { title: 'Company', links: [['About', '/about'], ['For organisations', '/for-business'], ['Become a coach', '/become-a-coach'], ['Contact', '/contact']] },
+    { title: 'Learn', links: [['Courses', '/courses'], ['Books', '/books'], ['Blog', '/blog'], ['Client stories', '/stories'], ['FAQ', '/faq']] },
   ],
 } as const;

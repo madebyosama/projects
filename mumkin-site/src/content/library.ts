@@ -70,6 +70,10 @@ export const courses: Course[] = [
 // Only quotes published on mumkin.co, word for word.
 export const quotes = [
   { text: 'They are very professional mentors especially Nayyar Sahab and Umair Sahab.', name: 'Abubaker Sanaullah Yugovi', role: 'Coaching client', coaches: ['nayyer-abdul-rab', 'muhammad-umair-akram'] },
+  // Excerpts: "…" marks where the published quote continues. Ask each person for consent before launch.
+  { text: '… I Highly recommended them as they can help you turn your impossible, possible!', name: 'Ahsanullah Bughio', role: 'Chief Financial Officer', coaches: ['nayyer-abdul-rab', 'faisal-yasin-khan'] },
+  { text: 'Jazakallah khair for happy life workshop. Main point is to accept calamities with positive attitude and find khair in it. …', name: 'Najma Tahira', role: 'Workshop participant', coaches: [] },
+  { text: 'My experience is most recent it’s a new beginning for me. …', name: 'Huma Rizwan', role: 'Coaching client', coaches: [] },
 ];
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug);
