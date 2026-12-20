@@ -1,6 +1,6 @@
 # Mumkin website: handoff
 
-> **The site is built:** [`site/`](site/) (Figma design with Payload CMS; its README covers how to run it and everything that was done). The earlier design is in [`site-alternative/`](site-alternative/).
+> **The site is built:** [`v0/`](v0/) (Figma design with Payload CMS; its README covers how to run it and everything that was done). The earlier design is in [`v1/`](v1/).
 
 > **Out of date. The current plan is [`plan/HANDOFF.md`](plan/HANDOFF.md):** start at "First preview plan". Since this file was written, the platform has moved to Next.js on Vercel, and books now link to Gufhtugu. Everything under "Still to plan" below has been planned.
 
@@ -24,8 +24,8 @@ Mumkin's own team needs to update coaches, courses and books without a developer
 
 | Path | What it is | How to use it |
 |---|---|---|
-| `index.html` | Coming soon page | Stays up until the new site launches |
-| `assets/logo.png` | Logo, small PNG | Ask Mumkin for a vector version |
+| `coming-soon/index.html` | Coming soon page | Stays up until the new site launches |
+| `coming-soon/assets/logo.png` | Logo, small PNG | Ask Mumkin for a vector version |
 | `pitch/Mumkin - Website.html` | Clickable concept shown to the client | Reference only. **Not the new site** |
 | `pitch/` proposal and agreement | Agreed scope, timeline and terms | Source of truth for scope |
 

@@ -1,6 +1,6 @@
 # Mumkin site (preview): alternative version
 
-> This is the first build, exactly as it was before the Figma redesign: arch portraits, navy bands, three-ways-in. It now has its own small staff app at `/app` (below), not Payload. The current site is in [`../site`](../site), and its README records everything that changed.
+> This is the first build, exactly as it was before the Figma redesign: arch portraits, navy bands, three-ways-in. It now has its own small staff app at `/app` (below), not Payload. The current site is in [`../v0`](../v0), and its README records everything that changed.
 
 Frontend for the Mumkin coaching site: Next.js 16, plain CSS on the Mumkin design system. Local only, no database: the staff app at `/app` manages bookings, availability and content.
 

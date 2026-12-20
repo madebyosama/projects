@@ -7,12 +7,12 @@ The new Mumkin coaching website, built for the first client review. Local only: 
 - **Photos:** coach portraits from the design system; scene photos and Saad Haque's portrait from the pitch.
 - **CMS:** Payload 3.96, inside the same Next.js app, at `/admin`.
 
-An earlier version with a different look (arch portraits, navy bands, no CMS) is kept unchanged in [`../site-alternative`](../site-alternative).
+An earlier version with a different look (arch portraits, navy bands, no CMS) is kept unchanged in [`../v1`](../v1).
 
 ## Run it
 
 ```bash
-cd mumkin/site
+cd mumkin/v0
 npm install --legacy-peer-deps   # see "Known issues" for why
 cp .env.example .env             # then set PAYLOAD_SECRET to a long random string
 npm run dev                      # http://localhost:3000, admin at /admin
@@ -119,7 +119,7 @@ Reading is public. Changing anything needs a login: an edit without one returns 
 
 ## Log of what was done
 
-1. Built the first full frontend from the copy plan, Figma and the pitch. That version is now `../site-alternative`.
+1. Built the first full frontend from the copy plan, Figma and the pitch. That version is now `../v1`.
 2. Checked it: type check, production build, Find my match tests, a link crawl (no 404s, no console errors, none of the banned wording), and click-throughs of the phone menu, match, filters, compare and booking.
 3. Moved the project into `mumkin/site`.
 4. Redesigned it to the Figma wireframes: the Home sections, header, footer, coach card, directory filters (Availability added), "Clear all", "Show more coaches", and compare. The rest of the pages were restyled to match.

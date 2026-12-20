@@ -328,8 +328,8 @@ Dates and owners are in `Mumkin website roadmap.md`. Its book-order, shop and Wo
 
 | Path | What it is | How to use it |
 |---|---|---|
-| `index.html` | Coming soon page | Stays up until the new site launches |
-| `assets/logo.png` | Logo, small PNG | Ask Mumkin for a vector version |
+| `coming-soon/index.html` | Coming soon page | Stays up until the new site launches |
+| `coming-soon/assets/logo.png` | Logo, small PNG | Ask Mumkin for a vector version |
 | `pitch/Mumkin - Website.html` | Clickable concept shown to the client | Reference only. **Not the new site** |
 | `pitch/` proposal and agreement | Agreed scope, timeline and terms | Source of truth for scope |
 
