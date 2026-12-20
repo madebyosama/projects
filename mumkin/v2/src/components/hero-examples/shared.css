@@ -1,0 +1,8 @@
+/* Shared by the hero examples */
+.hc { position: relative; padding-block: var(--space-16); border-block-end: 4px dashed var(--line-strong); }
+.hc-tag { display: flex; inline-size: fit-content; gap: 8px; align-items: center; margin: 0 0 var(--space-6); padding: 6px 12px; border-radius: var(--radius-pill); background: var(--clay-soft); color: var(--clay-text); font-size: 13px; line-height: 18px; }
+.hc-title { font: 700 56px/60px var(--font-heading); letter-spacing: -.04em; color: var(--heading); margin: var(--space-4) 0; max-inline-size: 18ch; }
+.hc-title em { font-style: normal; color: var(--accent); }
+.hc .lead { margin-block: 0 var(--space-6); }
+@media (max-width: 767px) { .hc { padding-block: var(--space-10); } .hc-title { font-size: 38px; line-height: 42px; } }
+.hc-tag b { white-space: nowrap; }

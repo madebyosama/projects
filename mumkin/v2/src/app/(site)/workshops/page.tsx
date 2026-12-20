@@ -1,0 +1,101 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Icon from '@/components/Icon';
+import { courses, history, when } from '@/content/library';
+import { getCoach } from '@/content/coaches';
+
+export const metadata: Metadata = {
+  title: 'Workshops: Learn it live. Use it on Monday.',
+  description: 'Live online workshops in leadership, personal growth and parenting, led by Mumkin coaches. Small groups, practical tools and a certificate.',
+};
+
+const years = [...new Set(history.map((h) => h.date.slice(0, 4)))].sort().reverse();
+
+// One line per year, written from the sessions in workshop-history.json; add a line when a new year starts.
+const milestones: Record<string, [string, string]> = {
+  '2026': ['Raising accountable children.', 'The Mumkin Majlis for parents carries on into the new year.'],
+  '2025': ['Families and careers.', 'Evenings on financially resilient families, career choices and children who lead.'],
+  '2024': ['Parenting without guilt.', 'A workshop on anger, and on parenting without carrying guilt.'],
+  '2023': ['For women and founders.', 'Workshops on decisions, self-care, procrastination and the habits behind entrepreneurs.'],
+  '2022': ['Coaching comes to work.', 'The Corporate Majlis series: trust, psychological safety, credibility and team culture.'],
+  '2021': ['37 sessions in one year.', 'Mumkin Majlis evenings on habits, anger, trust and leadership, most weeks of the year.'],
+  '2020': ['Moving online.', 'Leading by Coaching begins, and guest coaches lead workshops for women, parents and teams.'],
+  '2019': ['It starts with one room.', 'Empower Yourself to Succeed opens with its first introductory session.'],
+};
+
+export default function Courses() {
+  return (
+    <>
+      <section className="ws-hero" aria-labelledby="ws-h">
+        <div className="ws-hero-band"><img src="/images/mumkin/nayyer-flipchart.webp" alt="" /></div>
+        <div className="ws-hero-paper">
+          <div className="wrap ws-hero-grid">
+            <div className="ws-hero-text">
+              <h1 id="ws-h" className="mk-h display">Learn it live. Use it on <em>Monday</em>.</h1>
+              <p className="lead">Small online workshops led by Mumkin coaches. Four Saturdays, practical tools and real conversations.</p>
+              <a className="mk-btn" href="#list">See the workshops <Icon name="arrow" className="mk-flip" /></a>
+            </div>
+            {/* shortcut: placeholder tiles until Mumkin confirms which organisations allow their logo to be shown */}
+            <ul className="ws-hero-logos" aria-label="Organisations we have run workshops for">
+              {[1, 2, 3, 4, 5, 6].map((n) => <li key={n}>Logo</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="section" id="list">
+        <div className="wrap">
+          <div className="learn-grid">
+            {courses.map((c) => (
+              <Link key={c.slug} href={`/workshops/${c.slug}`} className="learn-card">
+                <div className="media"><img className="mk-art photo" src={c.image} alt="" /></div>
+                <div className="body">
+                  <span className="kind">4 Saturdays · Live online · Certificate</span>
+                  <h3>{c.heading}</h3>
+                  <p><b style={{ color: 'var(--ink)' }}>For:</b> {c.forWho}</p>
+                  <span className="mk-cap">Next start: dates coming soon</span>
+                  <span className="arrow-link" style={{ marginBlockStart: 8 }}>See what’s included <Icon name="arrow" className="mk-flip" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section" id="past" aria-labelledby="past-h">
+        <div className="wrap">
+          <h2 id="past-h" className="mk-h display">Our story, in sessions.</h2>
+          <ol className="tl">
+            {years.map((y) => {
+              const list = history.filter((h) => h.date.startsWith(y));
+              const m = milestones[y];
+              return (
+                <li key={y} className="tl-row">
+                  <span className="tl-year">{y}</span>
+                  <div>
+                    {m && <><h3 className="tl-title">{m[0]}</h3><p className="tl-line">{m[1]}</p></>}
+                    <details className="past-year">
+                      <summary><span>{list.length} session{list.length > 1 ? 's' : ''}</span></summary>
+                      <ul>
+                        {list.map((h) => {
+                          const by = [...h.coaches.map((s) => getCoach(s)?.name), h.presenters].filter(Boolean).join(', ');
+                          return (
+                            <li key={h.date + h.title}>
+                              <time dateTime={h.date}>{when(h.date)}</time>
+                              <div>
+                                <b>{h.title}</b>
+                                <span className="mk-muted">{h.kind}{by ? ` · ${by}` : ''}</span>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    </>
+  );
+}
