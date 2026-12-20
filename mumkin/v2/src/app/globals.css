@@ -738,3 +738,23 @@ a.mk-chip { text-decoration: none; }
 .form-card.stepped .mk-input, .form-card.stepped .mk-select { font-size: 18px; min-block-size: 56px; }
 .form-card.stepped .mk-textarea { font-size: 18px; min-block-size: 140px; }
 .form-card.stepped .field[hidden] { display: none; }
+
+/* Quiet text links in place of hero buttons: the word, then a short rule that grows on hover. */
+.quiet-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-10); margin-block-start: var(--space-10); }
+.quiet-link { display: inline-block; color: var(--heading); font: 500 18px/1.4 var(--font-body); text-decoration: none; }
+.quiet-link::after { content: ""; display: block; inline-size: 40px; block-size: 1px; margin-block-start: 10px; background: currentColor; opacity: .7; transition: inline-size .3s ease; }
+.quiet-link:hover::after, .quiet-link:focus-visible::after { inline-size: 100%; opacity: 1; }
+.hc-e .quiet-link { color: #fff; }
+.hc-e-centre { display: grid; justify-items: center; text-align: center; }
+.hc-e-centre .hc-e-title { max-inline-size: 18ch; }
+.hc-e-centre .quiet-links { justify-content: center; }
+.hc-e-centre .quiet-link::after { margin-inline: auto; }
+.hc-e:has(.hc-e-centre) .hc-e-shade { background: radial-gradient(70% 70% at 50% 50%, rgba(6, 28, 68, .55), rgba(6, 28, 68, .85)); }
+.lead-hero-text .quiet-link, .ws-hero-text .quiet-link { margin-block-start: var(--space-4); }
+/* About as a story: short prose beside one photo, alternating sides. */
+.story-row { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-16); align-items: center; }
+.story-row.flip .story-text { order: 2; }
+.story-text { display: grid; gap: var(--space-5); max-inline-size: 46ch; }
+.story-text p { margin: 0; font-size: 19px; line-height: 1.7; color: var(--ink-muted); }
+.story-photo { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+@media (max-width: 860px) { .story-row { grid-template-columns: 1fr; } .story-row.flip .story-text { order: 0; } }

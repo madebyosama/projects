@@ -36,6 +36,12 @@ const offers = [
   ['heart', 'Emotional intelligence assessment', 'Measure emotional intelligence for a leader or a whole team with the EQ-i 2.0, then build a plan to develop it.'],
   ['path', 'Agile and change management coaching', 'Help teams adapt, and make change stick.'],
 ];
+const beliefs = [
+  ['No single plan fits everyone.', 'We build each coaching plan around your situation, strengths and goals.'],
+  ['You hold the answers.', 'Our coaching is solution-focused: we ask the questions that help you find your own way forward.'],
+  ['Progress needs a plan.', 'We turn goals into clear steps and keep you accountable to them.'],
+  ['Results should last.', 'Coaching ends well when you can carry on confidently without us.'],
+];
 const initials = (name: string) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
 export default function Archive() {
@@ -352,6 +358,15 @@ export default function Archive() {
         <div className="wrap">
           <h2 className="mk-h h2" style={{ marginBlockEnd: 32 }}>More coaches like Nayyer</h2>
           <div className="coach-grid">{featured.map((x) => <CoachCard key={x.slug} coach={x} />)}</div>
+        </div>
+      </section>
+      <Gone from="About" name="Four ideas behind every session" />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title="Four ideas behind every session" />
+          <div className="card-grid four">
+            {beliefs.map(([t, d], i) => <div key={t} className="card"><span className="big-num">0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
+          </div>
         </div>
       </section>
     </>

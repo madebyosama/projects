@@ -35,7 +35,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="coaches">
         <div className="wrap">
           <SectionHead title="The coaches who lead our work" text="They coach executives, managers and teams, one to one and in the room." />
           <div className="h-coaches">

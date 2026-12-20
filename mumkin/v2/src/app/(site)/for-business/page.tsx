@@ -20,8 +20,8 @@ export default function ForBusiness() {
         <div className="wrap">
           <div className="lead-hero-text">
             <h1 className="mk-h display">Your strategy runs on people. We coach them.</h1>
-            <p className="lead">Executive, leadership and team coaching for organisations that need their people to lead change, decide well and work as one.</p>
-            <div className="btn-row"><a className="mk-btn" href="#consultation">Request a consultation <Icon name="arrow" className="mk-flip" /></a></div>
+            <p className="lead">Executive, leadership and team coaching, for organisations whose people need to lead change and work as one.</p>
+            <a className="quiet-link" href="#consultation">Request a consultation</a>
           </div>
           <ul className="lead-hero-ways">
             <li><b>Leaders</b>One-to-one executive coaching</li>

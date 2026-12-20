@@ -57,3 +57,9 @@ What the client asked for while redesigning v2 (`mumkin/v2`). Read this before c
 - Coach profiles end with "Bring <name> to your team", which goes to the consultation form.
 - Footer: logo, one line, email, phone, social icons, and links to For Leaders, Workshops, Books, About and Contact.
 - The consultation form asks one question at a time, starting with "What would you like to achieve?".
+
+## Akaneya-style pass (branch mumkin-akaneya-style)
+- Hero calls to action are quiet text links: the words, then a short line underneath that grows on hover. They are not filled buttons.
+- The home hero is centred, with three links: Talk to us, The coaches, Workshops.
+- About tells a story: "It began in 2017." and "A session is quiet.", each a short paragraph beside one photo, then the people. "Four ideas" moved to /archive.
+- No eyebrows still applies: the Urdu-word labels from Akaneya were not adopted.

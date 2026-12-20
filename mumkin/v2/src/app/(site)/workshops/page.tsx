@@ -33,7 +33,7 @@ export default function Courses() {
             <div className="ws-hero-text">
               <h1 id="ws-h" className="mk-h display">Learn it live. Use it on <em>Monday</em>.</h1>
               <p className="lead">Small online workshops led by Mumkin coaches. Four Saturdays, practical tools and real conversations.</p>
-              <a className="mk-btn" href="#list">See the workshops <Icon name="arrow" className="mk-flip" /></a>
+              <a className="quiet-link" href="#list">See the workshops</a>
             </div>
             {/* shortcut: placeholder tiles until Mumkin confirms which organisations allow their logo to be shown */}
             <ul className="ws-hero-logos" aria-label="Organisations we have run workshops for">
