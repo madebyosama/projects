@@ -10,19 +10,21 @@ export const metadata: Metadata = {
 };
 
 export default function Books() {
-  const [top] = books;
-  const behind = books.filter((b) => b.slug !== top.slug && b.language === 'English').slice(0, 2);
+  const langs = [...new Set(books.map((b) => b.language))];
+  // Order on the table: left edge, behind the centre, centre, right edge.
+  const pile = [books[3], books[1], books[0], books[2]].filter(Boolean);
   return (
     <>
-      <section className="stage-hero" data-theme="navy">
-        <div className="wrap stage-grid">
-          <div>
-            <h1 className="mk-h display">{top.title}</h1>
-            <p className="lead">{top.summary}</p>
-            <Link className="arrow-link" href={`/books/${top.slug}`}>Read more <Icon name="arrow" className="mk-flip" /></Link>
-            {top.credits.length > 0 && <ul className="bk-facts">{top.credits.map((c) => <li key={c}>{c}</li>)}</ul>}
-          </div>
-          <div className="bk-hero-cover bk-fan" aria-hidden="true">{[...behind, top].map((b) => <Link key={b.slug} href={`/books/${b.slug}`} tabIndex={-1}><Cover b={b} /></Link>)}</div>
+      <section className="bk-hero2" aria-labelledby="bk-h">
+        <div className="wrap bk-hero2-text">
+          <h1 id="bk-h" className="mk-h display"><mark>Books</mark> from real coaching sessions.</h1>
+          <ul className="bk-hero2-facts">
+            <li><b>{books.length}</b>books by Mumkin coaches</li>
+            <li><b>{langs.length}</b>languages: {langs.join(' and ')}</li>
+          </ul>
+        </div>
+        <div className="bk-hero2-pile" aria-hidden="true">
+          {pile.map((b, i) => <Link key={b.slug} href={`/books/${b.slug}`} tabIndex={-1} className={`p${i}`}><img src={`/images/books/${b.slug}.webp`} alt="" /></Link>)}
         </div>
       </section>
 

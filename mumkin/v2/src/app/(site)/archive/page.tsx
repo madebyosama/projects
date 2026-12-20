@@ -8,6 +8,7 @@ import Shorts, { shortsFor } from '@/components/Shorts';
 import HeroExamples from '@/components/hero-examples';
 import { AreaTile, ClosingBand, CoachCard, Cover, SectionHead } from '@/components/blocks';
 import SlotPicker from '@/components/SlotPicker';
+import Heard from '@/components/Heard';
 import { areas } from '@/content/areas';
 import { coachesIn, getCoach } from '@/content/coaches';
 import { books, courses, history, quotes } from '@/content/library';
@@ -35,6 +36,17 @@ const offers = [
   ['chat', 'Team coaching and workshops', 'Team Effectiveness, Engage Smart and Lead SMART workshops for teams that need to work better together.'],
   ['heart', 'Emotional intelligence assessment', 'Measure emotional intelligence for a leader or a whole team with the EQ-i 2.0, then build a plan to develop it.'],
   ['path', 'Agile and change management coaching', 'Help teams adapt, and make change stick.'],
+];
+const beliefs = [
+  ['No single plan fits everyone.', 'We build each coaching plan around your situation, strengths and goals.'],
+  ['You hold the answers.', 'Our coaching is solution-focused: we ask the questions that help you find your own way forward.'],
+  ['Progress needs a plan.', 'We turn goals into clear steps and keep you accountable to them.'],
+  ['Results should last.', 'Coaching ends well when you can carry on confidently without us.'],
+];
+const homeOffers = [
+  { img: '/images/mumkin/umair-coaching.webp', title: 'Coach your leaders', text: 'One-to-one executive coaching for senior people facing big decisions.' },
+  { img: '/images/mumkin/faisal-presenting.webp', title: 'Coach your teams', text: 'Workshops that help teams trust each other and move faster.' },
+  { img: '/images/mumkin/nayyer-flipchart.webp', title: 'Build a coaching culture', text: 'We train your managers to coach their own people.' },
 ];
 const initials = (name: string) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
@@ -352,6 +364,90 @@ export default function Archive() {
         <div className="wrap">
           <h2 className="mk-h h2" style={{ marginBlockEnd: 32 }}>More coaches like Nayyer</h2>
           <div className="coach-grid">{featured.map((x) => <CoachCard key={x.slug} coach={x} />)}</div>
+        </div>
+      </section>
+      {/* From branch mumkin-akaneya-style, not adopted. */}
+
+      <Gone from="About" name="Story: A session is quiet (Akaneya style)" />
+      <section className="section story">
+        <div className="wrap story-row flip">
+          <div className="story-text">
+            <h2 className="mk-h h2">A session is quiet.</h2>
+            <p>One hour, one conversation. Your coach listens more than they speak, asks the question you have been putting off, and leaves you with one thing to do before you meet again.</p>
+            <p>What you say stays between you and your coach.</p>
+          </div>
+          <img className="story-photo" src="/images/mumkin/umair-coaching.webp" alt="Muhammad Umair Akram in a coaching conversation" loading="lazy" />
+        </div>
+      </section>
+      <Gone from="About" name="Four ideas behind every session" />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title="Four ideas behind every session" />
+          <div className="card-grid four">
+            {beliefs.map(([t, d], i) => <div key={t} className="card"><span className="big-num">0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <Gone from="Home" name="Bring Mumkin in. Three ways we work with you." />
+      <section className="section">
+        <div className="wrap">
+          <h2 className="mk-h h2 h-title">Bring Mumkin in. Three ways we work with you.</h2>
+          <div className="h-offers">
+            {homeOffers.map((o) => (
+              <Link key={o.title} href="/for-business" className="h-offer">
+                <img src={o.img} alt="" loading="lazy" />
+                <h3 className="mk-h h3">{o.title}</h3>
+                <p>{o.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Gone from="Home" name="The coaches who lead our work (portraits)" />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title="The coaches who lead our work" text="They coach executives, managers and teams, one to one and in the room." />
+          <div className="h-coaches">
+            {featured.map((c) => (
+              <Link key={c.slug} href={`/coaches/${c.slug}`} className="h-coach">
+                <img src={c.photo} alt="" loading="lazy" />
+                <span className="h-coach-cap"><b>{c.name}</b>{c.headline}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Gone from="For Organisations" name="You’ve heard this before (tap to see the change)" />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title="You’ve heard this before." text="What leaders tell us in the first conversation. Tap one to see what coaching changes." />
+          <Heard />
+        </div>
+      </section>
+      <Gone from="For Organisations" name="Coaches who have led teams themselves (portraits)" />
+      <section className="section sky">
+        <div className="wrap">
+          <SectionHead title="Coaches who have led teams themselves" />
+          <div className="h-coaches">
+            {['nayyer-abdul-rab', 'faisal-yasin-khan', 'muhammad-umair-akram'].map((s) => getCoach(s)!).map((c) => (
+              <Link key={c.slug} href={`/coaches/${c.slug}`} className="h-coach">
+                <img src={c.photo} alt="" loading="lazy" />
+                <span className="h-coach-cap"><b>{c.name}</b>{c.headline}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Gone from="Books" name="Navy spotlight hero with three fanned books" />
+      <section className="stage-hero" data-theme="navy">
+        <div className="wrap stage-grid">
+          <div>
+            <h1 className="mk-h display">{b.title}</h1>
+            <p className="lead">{b.summary}</p>
+            <Link className="arrow-link" href={`/books/${b.slug}`}>Read more <Icon name="arrow" className="mk-flip" /></Link>
+            {b.credits.length > 0 && <ul className="bk-facts">{b.credits.map((c) => <li key={c}>{c}</li>)}</ul>}
+          </div>
+          <div className="bk-hero-cover bk-fan" aria-hidden="true">{[books[1], books[2], b].map((b) => <Link key={b.slug} href={`/books/${b.slug}`} tabIndex={-1}><Cover b={b} /></Link>)}</div>
         </div>
       </section>
     </>

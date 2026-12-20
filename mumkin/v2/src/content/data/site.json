@@ -34,7 +34,7 @@
   ],
   "nav": [
     {
-      "label": "For Leaders",
+      "label": "For Organisations",
       "href": "/for-business"
     },
     {
@@ -58,12 +58,42 @@
   ],
   "footer": [
     {
-      "title": "Mumkin",
+      "title": "Coaching",
       "links": [
         {
-          "label": "For Leaders",
+          "label": "Find a coach",
+          "href": "/coaches"
+        },
+        {
+          "label": "Find my match",
+          "href": "/match"
+        },
+        {
+          "label": "Coaching areas",
+          "href": "/coaching"
+        },
+        {
+          "label": "Stories",
+          "href": "/stories"
+        }
+      ]
+    },
+    {
+      "title": "Organisations",
+      "links": [
+        {
+          "label": "For Organisations",
           "href": "/for-business"
         },
+        {
+          "label": "Request a consultation",
+          "href": "/for-business#consultation"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
         {
           "label": "Workshops",
           "href": "/workshops"
@@ -73,8 +103,21 @@
           "href": "/books"
         },
         {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ]
+    },
+    {
+      "title": "Mumkin",
+      "links": [
+        {
           "label": "About",
           "href": "/about"
+        },
+        {
+          "label": "Become a coach",
+          "href": "/become-a-coach"
         },
         {
           "label": "Contact",

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # bookings, availability and bank receipts (client data)
 /data/
+
+# Real company logos used only to preview the layout. Never commit or publish.
+/public/images/sample-logos/

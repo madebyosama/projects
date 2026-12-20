@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import Video from '@/components/Video';
 import { courses, history, when } from '@/content/library';
 import { getCoach } from '@/content/coaches';
 
@@ -35,9 +36,9 @@ export default function Courses() {
               <p className="lead">Small online workshops led by Mumkin coaches. Four Saturdays, practical tools and real conversations.</p>
               <a className="mk-btn" href="#list">See the workshops <Icon name="arrow" className="mk-flip" /></a>
             </div>
-            {/* shortcut: placeholder tiles until Mumkin confirms which organisations allow their logo to be shown */}
+            {/* shortcut: PREVIEW ONLY, these are not Mumkin clients. Replace with organisations that have agreed to be shown before anything goes public. The logo files are git-ignored. */}
             <ul className="ws-hero-logos" aria-label="Organisations we have run workshops for">
-              {[1, 2, 3, 4, 5, 6].map((n) => <li key={n}>Logo</li>)}
+              {[['engro.png', 'Engro'], ['meezan.png', 'Meezan Bank'], ['pso.png', 'PSO'], ['ke.png', 'K-Electric'], ['systems.svg', 'Systems'], ['pia.svg', 'PIA']].map(([f, n]) => <li key={f}><img src={`/images/sample-logos/${f}`} alt={n} /></li>)}
             </ul>
           </div>
         </div>
@@ -67,10 +68,12 @@ export default function Courses() {
             {years.map((y) => {
               const list = history.filter((h) => h.date.startsWith(y));
               const m = milestones[y];
+              // Lead with a Corporate Majlis talk when the year has one, else the latest recording.
+              const lead = list.find((h) => h.video && h.kind === 'Corporate Majlis') ?? list.find((h) => h.video);
               return (
                 <li key={y} className="tl-row">
-                  <span className="tl-year">{y}</span>
                   <div>
+                    <span className="tl-year">{y}</span>
                     {m && <><h3 className="tl-title">{m[0]}</h3><p className="tl-line">{m[1]}</p></>}
                     <details className="past-year">
                       <summary><span>{list.length} session{list.length > 1 ? 's' : ''}</span></summary>
@@ -83,6 +86,7 @@ export default function Courses() {
                               <div>
                                 <b>{h.title}</b>
                                 <span className="mk-muted">{h.kind}{by ? ` · ${by}` : ''}</span>
+                                {h.video && <details className="watch"><summary><Icon name="play" className="solid" /> Watch the recording</summary><Video id={h.video} title="" /></details>}
                               </div>
                             </li>
                           );
@@ -90,6 +94,7 @@ export default function Courses() {
                       </ul>
                     </details>
                   </div>
+                  {lead && <div className="tl-media"><Video id={lead.video} title={lead.title} /></div>}
                 </li>
               );
             })}

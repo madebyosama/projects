@@ -10,18 +10,16 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   // Home: the header sits over the hero, transparent, until the page scrolls.
   // Pages that open on a dark hero: the header sits over it, transparent, and hides while scrolling down.
-  const overHero = ['/', '/books', '/about', '/for-business', '/workshops'].includes(path);
+  const overHero = ['/', '/about', '/for-business', '/workshops'].includes(path);
+  const lightHero = path === '/books'; // light hero: same transparent header, dark logo and links
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false); // every page: tucked away while scrolling down, back on any scroll up
   // Fades run only once a page has settled, so a reload or a page change swaps the header instantly.
   const [readyPath, setReadyPath] = useState('');
   const ready = readyPath === path;
   useLayoutEffect(() => {
-    let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 0);
-      if (Math.abs(y - last) > 4) { setHidden(y > last && y > 80); last = y; }
     };
     onScroll();
     const t = requestAnimationFrame(() => setReadyPath(path));
@@ -29,6 +27,7 @@ export default function Header() {
     return () => { cancelAnimationFrame(t); window.removeEventListener('scroll', onScroll); };
   }, [path]);
   const over = overHero && !scrolled && !open;
+  const overLight = lightHero && !scrolled && !open;
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -37,7 +36,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={`site-header${overHero ? ' on-hero' : ''}${ready ? ' ready' : ''}${over ? ' over' : ''}${hidden && !open ? ' hide' : ''}`}>
+    <header className={`site-header${overHero || lightHero ? ' on-hero' : ''}${overLight ? ' over-light' : ''}${ready ? ' ready' : ''}${over ? ' over' : ''}`}>
       <div className="mk-header wrap">
         <Link href="/" className="brand" aria-label="Mumkin home">
           <img src={over ? '/images/mumkin-logo-white.png' : '/images/mumkin-logo.png'} alt="Mumkin" className="logo" width={124} height={40} />

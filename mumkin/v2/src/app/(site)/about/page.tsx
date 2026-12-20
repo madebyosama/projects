@@ -8,12 +8,6 @@ export const metadata: Metadata = {
   description: 'Mumkin is a network of coaches helping people and organisations worldwide turn goals into a plan, and the plan into progress.',
 };
 
-const beliefs = [
-  ['No single plan fits everyone.', 'We build each coaching plan around your situation, strengths and goals.'],
-  ['You hold the answers.', 'Our coaching is solution-focused: we ask the questions that help you find your own way forward.'],
-  ['Progress needs a plan.', 'We turn goals into clear steps and keep you accountable to them.'],
-  ['Results should last.', 'Coaching ends well when you can carry on confidently without us.'],
-];
 
 export default function About() {
   const founders = ['faisal-yasin-khan', 'muhammad-umair-akram', 'nayyer-abdul-rab'].map((s) => getCoach(s)!);
@@ -27,16 +21,16 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <SectionHead title="Four ideas behind every session" />
-          <div className="card-grid four">
-            {beliefs.map(([t, d], i) => <div key={t} className="card"><span className="big-num">0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
+      <section className="section story">
+        <div className="wrap story-row">
+          <div className="story-text">
+            <h2 className="mk-h h2">It began in 2017.</h2>
+            <p>A few coaches who had led teams themselves started Mumkin with one belief: most people already know more than they think. What they need is a good question, and someone to keep them honest.</p>
+            <p>So we chose a name that says it plainly. Mumkin. Possible.</p>
           </div>
+          <img className="story-photo" src="/images/mumkin/faisal-presenting.webp" alt="Faisal Yasin Khan speaking to a group" loading="lazy" />
         </div>
       </section>
-
-
 
 
       <section className="section">

@@ -15,7 +15,7 @@ What the client asked for while redesigning v2 (`mumkin/v2`). Read this before c
 - No eyebrows (the small labels above headings), anywhere.
 - No left-border quote bars.
 - One call to action per section. Cards in a list can each link, but a section never has two buttons.
-- The organisations page is labelled "For Leaders" (its URL is still /for-business).
+- The organisations page is labelled "For Organisations" (its URL is still /for-business).
 
 ## Images
 - Never use the same photo twice on a page.
@@ -41,7 +41,7 @@ What the client asked for while redesigning v2 (`mumkin/v2`). Read this before c
 - "Omar" is assumed to be Muhammad Umair Akram. This is not confirmed.
 
 ## Update (20 Dec 2026)
-- Header hides on scroll down on every page. Hero pages (/, /books, /about, /for-business, /workshops) start transparent over the hero, with a "Talk to us" button.
+- Header stays visible on every page (no hide on scroll). Hero pages (/, /books, /about, /for-business, /workshops) start transparent over the hero, with a "Talk to us" button.
 - Each hero matches its page's job: Home has the video; For Leaders has a photo bleeding off the right edge plus three ways we work; About is text-only with the ممکن watermark; Books has the fanned covers; Workshops has a full-screen video with the text centred near the bottom.
 - No boxy design: cards, lists, notes and forms sit on hairlines and white space, with no borders, fills or shadows.
 - Process steps are one row per step with a big number, never columns that look like slides.
@@ -57,3 +57,11 @@ What the client asked for while redesigning v2 (`mumkin/v2`). Read this before c
 - Coach profiles end with "Bring <name> to your team", which goes to the consultation form.
 - Footer: logo, one line, email, phone, social icons, and links to For Leaders, Workshops, Books, About and Contact.
 - The consultation form asks one question at a time, starting with "What would you like to achieve?".
+
+## Akaneya-style pass: not adopted (20 Dec 2026)
+- Kept on branch mumkin-akaneya-style. Its centred home hero with quiet text links and the two About story sections are saved in /archive.
+- Footer is back to its link columns (Coaching, Leaders, Learn, Mumkin). The line under the logo stays worldwide.
+- Home is now the video hero and the Books section only. "Bring Mumkin in" and the coaches portraits moved to /archive.
+- "For Leaders" is renamed "For Organisations" (the URL stays /for-business). Its page is now the hero and the consultation form: "You’ve heard this before" and the coaches portraits moved to /archive.
+- Books hero: light sky background, centred headline with "Books" highlighted, two real facts (number of books, languages) and the covers lying on the table, the outer two cut off by the screen edge. The navy fan hero moved to /archive. /books is no longer a transparent-header page.
+- Home hero is the centred video hero with quiet text links (Talk to us, Workshops, Books). The earlier left-aligned hero is ConceptE in /archive.

@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Icon from '@/components/Icon';
 import DemoForm from '@/components/DemoForm';
-import Heard from '@/components/Heard';
-import { SectionHead } from '@/components/blocks';
-import { getCoach } from '@/content/coaches';
 
 export const metadata: Metadata = {
-  title: 'For Leaders: Your strategy runs on people. We coach them.',
+  title: 'For Organisations: Your strategy runs on people. We coach them.',
   description: 'Coaching and workshops for leaders and teams, worldwide. Tell us your goals and we’ll design a programme around them.',
 };
 
@@ -16,7 +12,7 @@ export default function ForBusiness() {
   return (
     <>
       <section className="stage-hero lead-hero" data-theme="navy">
-        <img className="lead-hero-photo" src="/images/mumkin/nayyer-flipchart.webp" alt="" />
+        <img className="lead-hero-photo" src="/images/mumkin/umair-coaching.webp" alt="" />
         <div className="wrap">
           <div className="lead-hero-text">
             <h1 className="mk-h display">Your strategy runs on people. We coach them.</h1>
@@ -31,28 +27,9 @@ export default function ForBusiness() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <SectionHead title="You’ve heard this before." text="What leaders tell us in the first conversation. Tap one to see what coaching changes." />
-          <Heard />
-        </div>
-      </section>
 
 
 
-      <section className="section sky">
-        <div className="wrap">
-          <SectionHead title="Coaches who have led teams themselves" />
-          <div className="h-coaches">
-            {['nayyer-abdul-rab', 'faisal-yasin-khan', 'muhammad-umair-akram'].map((s) => getCoach(s)!).map((c) => (
-              <Link key={c.slug} href={`/coaches/${c.slug}`} className="h-coach">
-                <img src={c.photo} alt="" loading="lazy" />
-                <span className="h-coach-cap"><b>{c.name}</b>{c.headline}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section" id="consultation" style={{ scrollMarginBlockStart: 80 }}>
         <div className="wrap split">

@@ -24,7 +24,7 @@ export const areas: Area[] = [
     heading: 'The top can be a lonely place to think.',
     situations: ['You’ve stepped into a bigger role and the old ways aren’t working.', 'Big decisions keep landing on your desk with no one to think them through with.', 'You want your team to step up, not wait for you.'],
     outcomes: ['Get clear on priorities and the decisions that matter most', 'Lead change with confidence', 'Build the leadership presence your role needs'],
-    related: [{ label: 'Leading by Coaching workshop', href: '/workshops/leading-by-coaching' }, { label: 'For Leaders', href: '/for-business' }],
+    related: [{ label: 'Leading by Coaching workshop', href: '/workshops/leading-by-coaching' }, { label: 'For Organisations', href: '/for-business' }],
   },
   {
     slug: 'leadership', name: 'Leadership development', short: 'Leadership', icon: 'users',
