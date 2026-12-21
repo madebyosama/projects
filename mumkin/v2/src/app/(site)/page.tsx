@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { ClosingBand } from '@/components/blocks';
 import { LogoLane, Numbers, ThreeWays } from '@/components/Loved';
+import Testimonials from '@/components/Testimonials';
 // Hero concepts A–D are saved in components/hero-examples and hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
 import VideoBg from '@/components/hero-examples/concept-e/VideoBg';
@@ -37,6 +38,8 @@ export default function Home() {
           <div className="band-media"><img src="/images/mumkin/faisal-presenting.webp" alt="" loading="lazy" /><span className="tag">For the people behind the progress.</span></div>
         </div>
       </section>
+
+      <Testimonials />
 
       <Numbers />
 

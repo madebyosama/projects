@@ -1,11 +1,44 @@
 [
   {
+    "text": "I have taken several trainings from Nayyer including professional coaching course and worked closely with Faisal for over 10 years. These are some of the best professionals I know. I Highly recommended them as they can help you turn your impossible, possible!",
+    "name": "Ahsanullah Bughio",
+    "role": "Chief Financial Officer",
+    "coaches": [
+      "nayyer-abdul-rab",
+      "faisal-yasin-khan"
+    ],
+    "short": "These are some of the best professionals I know."
+  },
+  {
     "text": "They are very professional mentors especially Nayyar Sahab and Umair Sahab.",
     "name": "Abubaker Sanaullah Yugovi",
     "role": "Individual coaching",
     "coaches": [
       "nayyer-abdul-rab",
       "muhammad-umair-akram"
+    ],
+    "short": "They are very professional mentors especially Nayyar Sahab and Umair Sahab."
+  },
+  {
+    "text": "I was initially doubtful about the coaching method but Khoula helped me in such a way that i started seeing my situation more clearly in 1 month and felt much better mentally than I was at the beginning of the sessions.",
+    "name": "Anonymous",
+    "role": "Individual coaching",
+    "coaches": [
+      "syeda-khoula-shafiq"
     ]
+  },
+  {
+    "text": "Jazakallah khair for happy life workshop. Main point is to accept calamities with positive attitude and find khair in it. Be grateful for your blessings and create that culture in your environment.",
+    "name": "Najma Tahira",
+    "role": "Happy Life workshop",
+    "coaches": [],
+    "short": "Be grateful for your blessings and create that culture in your environment."
+  },
+  {
+    "text": "My experience is most recent it’s a new beginning for me. It is helpful for me to tackle difficulties, o take a positive attitude toward life.",
+    "name": "Huma Rizwan",
+    "role": "",
+    "coaches": [],
+    "short": "My experience is most recent it’s a new beginning for me."
   }
 ]

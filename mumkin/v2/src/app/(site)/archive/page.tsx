@@ -7,8 +7,9 @@ import Video from '@/components/Video';
 import Shorts, { shortsFor } from '@/components/Shorts';
 import HeroExamples from '@/components/hero-examples';
 import { AreaTile, ClosingBand, CoachCard, Cover, SectionHead } from '@/components/blocks';
-import { LogoLane, LovedBelief, LovedClose, LovedCoaches, LovedHero, LovedOpen, Numbers, ThreeWays } from '@/components/Loved';
+import { LogoLane, LovedBelief, LovedClose, LovedCoaches, LovedHero, LovedNumbers, LovedOpen, ThreeWays } from '@/components/Loved';
 import TurningPoints from '@/components/TurningPoints';
+import Testimonials, { TestimonialRow } from '@/components/Testimonials';
 import Heard from '@/components/Heard';
 import { areas } from '@/content/areas';
 import { coachesIn, getCoach } from '@/content/coaches';
@@ -477,11 +478,15 @@ export default function Archive() {
       <Gone from="research/Loved" name="Meet three of our coaches" />
       <LovedCoaches />
       <Gone from="research/Loved" name="Mumkin in numbers" />
-      <Numbers />
+      <LovedNumbers />
       <Gone from="research/Loved" name="We also teach in the open." />
       <LovedOpen />
       <Gone from="research/Loved" name="Closing: Talk to a coach." />
       <LovedClose />
+      <Gone from="Home" name="In their words. (testimonials as a scrolling row of cards)" />
+      <TestimonialRow />
+      <Gone from="Home" name="In their words. (centred carousel, two cards each side, not edge to edge)" />
+      <Testimonials edge={false} />
     </>
   );
 }

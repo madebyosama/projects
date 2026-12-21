@@ -28,7 +28,25 @@ export function ThreeWays({ title = true }: { title?: boolean }) {
 }
 
 // Counted from the content, so the figures stay true as the data grows.
+// Only figures we can prove from the site's own data, so they stay true as it grows.
+// shortcut: mumkin.co also claims 7,500+ coaching hours, 750+ people coached and 150+ business workshops; use those once Mumkin confirms the source.
 export function Numbers() {
+  const first = Math.min(...history.map((h) => +h.date.slice(0, 4)));
+  return (
+    <section className="section" aria-label="Mumkin in numbers">
+      <div className="wrap nums">
+        <div><CountUp to={2017} from={2000} /><span>Coaching leaders since</span></div>
+        <div><CountUp to={history.length} plus /><span>Workshops and Majlis sessions since {first}</span></div>
+        <div><CountUp to={history.filter((h) => h.video).length} plus /><span>Sessions recorded and online</span></div>
+        {/* 6 = the published books plus the one shown as "Coming soon" on the Books page; drop the + 1 once it is in books.json. */}
+        <div><CountUp to={books.length + 1} /><span>Books written by our coaches</span></div>
+      </div>
+    </section>
+  );
+}
+
+// The first version (kept for the archive copy of research/Loved).
+export function LovedNumbers() {
   return (
     <section className="section" aria-label="Mumkin in numbers">
       <div className="wrap nums">

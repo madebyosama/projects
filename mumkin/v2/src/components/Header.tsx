@@ -33,7 +33,9 @@ export default function Header() {
       const hero = shown('#main > *'); // every page starts in the real colours over its first section
       const band = shown('.ws-hero-band'); // Workshops: dark photo band, then light paper
       // Over a navy section the blended logo turns gold: use the white logo there instead.
-      const navy = [...document.querySelectorAll('[data-theme="navy"]')].some((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top <= h / 2 && r.bottom > h / 2; });
+      // Look at what is actually painted under the header (a sticky navy panel can sit there covered by the next panel).
+      const under = document.elementsFromPoint(innerWidth / 2, h / 2).find((el) => !el.closest('.site-header, .site-menu, .cur'));
+      const navy = !!under?.closest('[data-theme="navy"]');
       setTone(navy ? 'dark' : !below(hero) ? null : darkHero && (!band || below(band)) ? 'dark' : 'light');
     };
     onScroll();

@@ -21,7 +21,8 @@ export type Course = {
 export const courses = coursesData as Course[];
 
 // Only quotes published on mumkin.co, word for word.
-export const quotes = quotesData as { text: string; name: string; role: string; coaches: string[] }[];
+// short: one whole sentence lifted word for word from text, for places with room for three lines.
+export const quotes = quotesData as { text: string; name: string; role: string; coaches: string[]; short?: string }[];
 
 // Past sessions from YouTube and mumkin.co. date is YYYY-MM-DD, or YYYY-MM / YYYY when only that is known. video is a YouTube id.
 export type PastWorkshop = { title: string; date: string; kind: string; presenters: string; coaches: string[]; video: string; workshop: string };

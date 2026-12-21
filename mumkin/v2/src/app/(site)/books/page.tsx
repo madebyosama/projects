@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { Cover } from '@/components/blocks';
+import { Cover, ClosingBand } from '@/components/blocks';
 import { books } from '@/content/library';
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function Books() {
         <div className="wrap bk-hero2-text">
           <h1 id="bk-h" className="mk-h display"><mark>Books</mark> from real coaching sessions.</h1>
           <ul className="bk-hero2-facts">
-            <li><b>{books.length}</b>books by Mumkin coaches</li>
+            <li><b>{books.length + 1}</b>books by Mumkin coaches</li> {/* + 1: the book shown as Coming soon below */}
             <li><b>{langs.length}</b>languages: {langs.join(' and ')}</li>
           </ul>
         </div>
@@ -30,7 +30,7 @@ export default function Books() {
 
       <section className="section tight">
         <div className="wrap">
-          <h2 className="mk-h h2">All books ({books.length})</h2>
+          <h2 className="mk-h h2">All books ({books.length + 1})</h2>
           <ul className="bk-list">
             {books.map((b) => (
               <li key={b.slug}>
@@ -46,9 +46,20 @@ export default function Books() {
                 </div>
               </li>
             ))}
+            {/* shortcut: a sixth book is on the way (per Mumkin); replace this with its books.json entry once it has a title and cover. */}
+            <li className="bk-soon">
+              <div className="bk-cover" aria-hidden="true"><div className="book3d"><div className="mk-cover bk-soon-cover"><span className="pages" /></div></div></div>
+              <div>
+                <span className="bk-meta">New book</span>
+                <h3 className="mk-h h3">Coming soon</h3>
+                <p>A new book from our coaches is on the way.</p>
+              </div>
+            </li>
           </ul>
         </div>
       </section>
+
+      <ClosingBand title="Learn it in the room, too." text="Our coaches teach the ideas in these books in workshops for leaders and teams." cta={['See workshops', '/workshops']} />
     </>
   );
 }
