@@ -39,8 +39,8 @@ export default function Courses() {
             </div>
             {/* shortcut: PREVIEW ONLY, these are not Mumkin clients. Replace with organisations that have agreed to be shown before anything goes public. The logo files are git-ignored. */}
             <ul className="ws-hero-logos" aria-label="Organisations we have run workshops for">
-              <li><img src="/images/sample-logos/logo1.svg" alt="Elm" /></li>
-            <li><img src="/images/sample-logos/comsats.png" alt="COMSATS University Islamabad" /></li>
+              <li><img src="/images/logos/elm.svg" alt="Elm" /></li>
+            <li><img src="/images/logos/comsats.png" alt="COMSATS University Islamabad" /></li>
             </ul>
           </div>
         </div>

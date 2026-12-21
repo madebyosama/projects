@@ -41,10 +41,10 @@ export function Numbers() {
   );
 }
 
-// shortcut: preview-only logos (public/images/sample-logos is git-ignored, not a confirmed client list); swap in approved logos before launch.
-const LOGOS = [['/images/sample-logos/logo1.svg', 'Elm'], ['/images/sample-logos/comsats.png', 'COMSATS']];
+// Elm and COMSATS, supplied by Mumkin (public/images/logos).
+const LOGOS = [['/images/logos/elm.svg', 'Elm'], ['/images/logos/comsats.png', 'COMSATS']];
 // White versions for dark backgrounds (comsats-white.png: the seal with its lettering cut out).
-const WHITE = [['/images/sample-logos/logo1.svg', 'Elm'], ['/images/sample-logos/comsats-white.png', 'COMSATS']];
+const WHITE = [['/images/logos/elm.svg', 'Elm'], ['/images/logos/comsats-white.png', 'COMSATS']];
 export function LogoLane({ white = false }: { white?: boolean }) {
   const row = Array.from({ length: 4 }, () => (white ? WHITE : LOGOS)).flat(); // enough to fill a wide screen; the copy makes the loop seamless
   return (
