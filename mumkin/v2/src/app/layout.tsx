@@ -11,7 +11,7 @@ const text = Stack_Sans_Text({ weight: ['400', '600'], subsets: ['latin'], varia
 const notch = Stack_Sans_Notch({ weight: ['700'], subsets: ['latin'], variable: '--ff-notch', adjustFontFallback: false });
 
 export const metadata: Metadata = {
-  title: { default: 'Mumkin | Grow people who grow you', template: '%s | Mumkin' },
+  title: { default: 'Mumkin | We grow people who grow you', template: '%s | Mumkin' },
   description: 'Executive, leadership and team coaching for organisations worldwide, from coaches who have led teams themselves.',
   robots: { index: false, follow: false }, // preview: keep out of search engines
 };

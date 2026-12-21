@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
-import { Cover, Crumbs } from '@/components/blocks';
+import { Crumbs } from '@/components/blocks';
+import BookOpen from '@/components/BookOpen';
+import BookRating from '@/components/BookRating';
 import { books, getBook } from '@/content/library';
 import { getCoach } from '@/content/coaches';
 
@@ -17,38 +19,31 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   const b = getBook((await params).slug);
   if (!b) notFound();
   const author = getCoach(b.authorSlug)!;
-  const more = books.filter((x) => x.slug !== b.slug && x.authorSlug === b.authorSlug);
 
   const urdu = b.language === 'Urdu';
 
   return (
     <>
-      <section className="section">
+      <section className="section book-hero">
         <div className="wrap">
           <Crumbs items={[['Home', '/'], ['Books', '/books'], [b.title]]} />
           <div className="product mt-8">
-            <div className="stage"><Cover b={b} /></div>
+            <div className="stage"><BookOpen b={b} /></div>
             <div>
               <h1 className="mk-h display">{b.title}</h1>
-              <p className="by">by <Link href={`/coaches/${author.slug}`}>{b.author}</Link></p>
-              <p className="tagline" lang={urdu ? 'ur' : undefined} dir={urdu ? 'rtl' : undefined}>{b.tagline}</p>
-              {b.taglineEn && <p className="tagline-en">{b.taglineEn}</p>}
-              <p className="lead">{b.summary}</p>
-              <p className="book-meta">{[b.language, b.pages && `${b.pages} pages`, b.editions.join(' and ')].filter(Boolean).join(' · ')}</p>
-              <a className="arrow-link" href={b.buyUrl} target="_blank" rel="noopener noreferrer">Available at {b.shop} <Icon name="external" /><span className="sr-only"> (opens in a new tab)</span></a>
+              <p className="by">Written by <Link href={`/coaches/${author.slug}`}>{b.author}</Link></p>
+              <div className="book-side">
+                <p className="tagline" lang={urdu ? 'ur' : undefined} dir={urdu ? 'rtl' : undefined}>{b.tagline}</p>
+                {b.taglineEn && <p className="tagline-en">{b.taglineEn}</p>}
+                <p className="lead">{b.summary}</p>
+                <ul className="book-chips" aria-label="Details">
+                  {[b.language, b.pages && `${b.pages} pages`, ...b.editions].filter(Boolean).map((x) => <li key={String(x)}>{x}</li>)}
+                </ul>
+              </div>
+              <a className="mk-btn book-buy" href={b.buyUrl} target="_blank" rel="noopener noreferrer"><Icon name="book" /> Get your copy <Icon name="external" /><span className="sr-only"> (opens in a new tab)</span></a>
+              <p className="book-shop">Available on <img src={`/images/stores/${b.shop === 'Amazon' ? 'amazon.svg' : 'gufhtugu.webp'}`} alt={b.shop} className={`store-logo ${b.shop.toLowerCase()}`} /></p>
+              <BookRating title={b.title} shop={b.shop} url={b.buyUrl} />
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section sky" aria-labelledby="author-h">
-        <div className="wrap author-grid">
-          <Link href={`/coaches/${author.slug}`} className="author-photo" tabIndex={-1} aria-hidden="true"><img src={author.photo} alt="" /></Link>
-          <div>
-            <h2 id="author-h" className="mk-h h2">{author.name}</h2>
-            <p className="lead">{author.bio.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</p>
-            {more.length > 0 && <p className="mk-muted">Also by {author.name.split(' ')[0]}: {more.map((x, i) => <span key={x.slug}>{i ? ', ' : ''}<Link href={`/books/${x.slug}`}>{x.title}</Link></span>)}</p>}
-            <Link className="arrow-link" href={`/coaches/${author.slug}`}>About {author.name.split(' ')[0]} <Icon name="arrow" className="mk-flip" /></Link>
           </div>
         </div>
       </section>

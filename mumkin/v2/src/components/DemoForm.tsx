@@ -2,9 +2,10 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import Icon from './Icon';
+import PhoneField from './PhoneField';
 
 export type F = {
-  name: string; label: string; type?: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'checks' | 'file';
+  name: string; label: string; type?: 'text' | 'email' | 'tel' | 'phone' | 'textarea' | 'select' | 'checks' | 'file';
   options?: string[]; optional?: boolean; help?: string; full?: boolean; max?: number; autoComplete?: string;
 };
 
@@ -17,9 +18,10 @@ function validate(f: F, fd: FormData): string {
     if (f.max && n > f.max) return `Choose up to ${f.max}.`;
     return '';
   }
-  if (!v) return f.optional ? '' : `Please add your ${f.label.toLowerCase()}.`;
+  if (!v) return f.optional ? '' : f.type === 'select' ? 'Please choose one.' : 'Please answer this one.';
   if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'That email doesn’t look right. Please check it.';
   if (f.type === 'tel' && !/^\+\d[\d\s-]{7,}$/.test(v)) return 'Please include your country code, for example +92 or +966.';
+  if (f.type === 'phone' && !/^[\d\s()-]{6,}$/.test(v)) return 'That number doesn’t look right. Please check it.';
   return '';
 }
 
@@ -76,17 +78,19 @@ export default function DemoForm({ fields, submit, under, success, id, stepped }
         <div className="mk-alert danger alert-wrap" role="alert"><Icon name="info" /><div><b>{Object.keys(errors).length} things to check</b>{fields.filter((f) => errors[f.name]).map((f) => f.label).join(' · ')}</div></div>
       )}
       <div className="form-grid">
-        {stepped && <p className="mk-cap step-count">{step + 1} of {fields.length}</p>}
+        {stepped && <div className="step-count"><span className="mk-cap">{step + 1} of {fields.length}</span><span className="step-bar" aria-hidden="true"><span style={{ inlineSize: `${((step + 1) / fields.length) * 100}%` }} /></span></div>}
         {fields.map((f, i) => {
           const fid = `${id ?? 'f'}-${f.name}`;
           const label = <>{f.label}{f.optional && <span className="opt"> (optional)</span>}</>;
           return (
             <div key={f.name} hidden={stepped && i !== step} className={`field ${stepped || f.full || f.type === 'textarea' || f.type === 'checks' ? 'full' : ''}`}>
-              {f.type === 'checks' ? (
+              {f.type === 'checks' || (stepped && f.type === 'select') ? (
                 <fieldset style={{ border: 0, padding: 0, margin: 0 }} aria-describedby={errors[f.name] ? `${fid}-err` : undefined}>
                   <legend className="mk-legend" style={{ font: 'var(--text-label)' }}>{label}</legend>
                   <div className="checks-grid">
-                    {f.options!.map((o) => <label key={o} className="mk-check"><input type="checkbox" name={f.name} value={o} onChange={() => errors[f.name] && blur(f)} /> {o}</label>)}
+                    {f.type === 'select'
+                      ? f.options!.map((o) => <label key={o} className="choice"><input type="radio" id={o === f.options![0] ? fid : undefined} name={f.name} value={o} onChange={(e) => e.currentTarget.form?.requestSubmit()} /> {o}</label>)
+                      : f.options!.map((o) => <label key={o} className="mk-check"><input type="checkbox" name={f.name} value={o} onChange={() => errors[f.name] && blur(f)} /> {o}</label>)}
                   </div>
                 </fieldset>
               ) : (
@@ -94,6 +98,7 @@ export default function DemoForm({ fields, submit, under, success, id, stepped }
                   <label htmlFor={fid}>{label}</label>
                   {f.type === 'textarea' ? <textarea className="mk-textarea" {...a11y(f)} />
                     : f.type === 'select' ? <select className="mk-select" defaultValue="" {...a11y(f)}><option value="" disabled>Choose</option>{f.options!.map((o) => <option key={o}>{o}</option>)}</select>
+                    : f.type === 'phone' ? <PhoneField id={fid} name={f.name} invalid={!!errors[f.name]} describedBy={errors[f.name] ? `${fid}-err` : undefined} onBlur={() => errors[f.name] && blur(f)} />
                     : f.type === 'file' ? <input type="file" {...a11y(f)} />
                     : <input className="mk-input" type={f.type ?? 'text'} autoComplete={f.autoComplete} {...a11y(f)} />}
                 </>

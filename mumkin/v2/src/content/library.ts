@@ -7,7 +7,7 @@ import historyData from './data/workshop-history.json' with { type: 'json' };
 export type Book = {
   slug: string; title: string; author: string; authorSlug: string; language: 'English' | 'Urdu';
   summary: string; buyUrl: string; shop: string; cover?: string; tone: '' | 'c2' | 'c3'; next: { label: string; href: string };
-  price: string; pages: string; tagline: string; taglineEn: string; credits: string[]; themes: string[]; editions: string[]; teasers: string[]; // teasers: YouTube Short ids
+  price: string; pages: string; tagline: string; taglineEn: string; credits: string[]; themes: string[]; editions: string[]; teasers: string[]; board: string; // teasers: YouTube Short ids. board: the cover board's colour (sampled from the cover), for the 3D book's edges
 };
 
 export const books = booksData as Book[];

@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { books } from '@/content/library';
 import Icon from '@/components/Icon';
-import { Cover } from '@/components/blocks';
+import { ClosingBand } from '@/components/blocks';
+import { LogoLane, Numbers, ThreeWays } from '@/components/Loved';
 // Hero concepts A–D are saved in components/hero-examples and hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
 import VideoBg from '@/components/hero-examples/concept-e/VideoBg';
@@ -14,29 +14,33 @@ export default function Home() {
       {/* <HeroExamples /> */}
       {/* Centred video hero (Akaneya style). The earlier left-aligned version is ConceptE, kept in /archive. */}
       <section className="hc-e" aria-labelledby="hc-e-title">
-        <VideoBg src="/videos/hero-nayyer.mp4" poster="/images/mumkin/hero-nayyer.webp" />
+        <VideoBg src="/videos/hero-trailer.mp4" poster="/images/hero-trailer.webp" /> {/* trailer cut: Mixkit and Pexels stock, ending on Nayyer (sources in docs/decisions.md) */}
         <div className="hc-e-shade" />
         <div className="wrap hc-e-inner hc-e-centre">
-          <h1 id="hc-e-title" className="hc-e-title">Grow people<br /> who grow <em>you</em>.</h1>
+          <h1 id="hc-e-title" className="hc-e-title">We grow people<br /> who grow <em>you</em>.</h1>
           <p className="hc-e-lead">For leaders and their teams, worldwide.</p>
-          <nav className="quiet-links" aria-label="Start here">
-            <Link className="quiet-link" href="/for-business#consultation">Talk to us</Link>
-            <Link className="quiet-link" href="/workshops">Workshops</Link>
-            <Link className="quiet-link" href="/books">Books</Link>
-          </nav>
+          <div className="hc-e-cta"><Link className="mk-btn hc-e-primary" href="/talk">Talk to us <Icon name="arrow" className="mk-flip" /></Link></div>
+        </div>
+        <LogoLane white />
+      </section>
+
+
+      <ThreeWays title={false} />
+
+      <section className="section band" data-theme="navy" aria-labelledby="h-org">
+        <div className="wrap band-grid">
+          <div>
+            <h2 id="h-org" className="mk-h display">Strong teams start with leaders who keep growing.</h2>
+            <p className="lead">Coaching and workshops for leaders and their teams, from coaches who have led teams themselves.</p>
+            <div className="btn-row"><Link className="mk-btn" href="/for-business">For organisations <Icon name="arrow" className="mk-flip" /></Link></div>
+          </div>
+          <div className="band-media"><img src="/images/mumkin/faisal-presenting.webp" alt="" loading="lazy" /><span className="tag">For the people behind the progress.</span></div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap h-books">
-          <div>
-            <h2 className="mk-h h2 h-title">We write down what we learn.</h2>
-            <p className="lead">Real coaching stories, from real sessions.</p>
-            <Link className="arrow-link" href="/books">All books <Icon name="arrow" className="mk-flip" /></Link>
-          </div>
-          <div className="h-shelf">{books.map((b) => <Link key={b.slug} href={`/books/${b.slug}`}><Cover b={b} /></Link>)}</div>
-        </div>
-      </section>
+      <Numbers />
+
+      <ClosingBand title="Let’s talk about your team." text="One conversation with your HR or leadership team is where it starts." cta={['Talk to us', '/talk']} />
     </>
   );
 }

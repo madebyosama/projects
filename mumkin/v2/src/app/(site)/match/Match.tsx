@@ -32,7 +32,7 @@ export default function Match() {
   useEffect(() => { if (step) head.current?.focus(); }, [step]);
 
   const canGo = [true, true, picks.length > 0, !!role, !!meet, true, true][step];
-  const next = () => (step === 1 && forTeam ? router.push('/for-business#consultation') : canGo ? setStep(step + 1) : setWarn('Please choose an answer to continue.'));
+  const next = () => (step === 1 && forTeam ? router.push('/talk') : canGo ? setStep(step + 1) : setWarn('Please choose an answer to continue.'));
   const out = step === 7 ? match(coaches, { picks, role, meet, langs, gender: gender === 'none' ? undefined : gender }) : null;
   const opt = (label: string, on: boolean, onClick: () => void, type: 'radio' | 'checkbox' = 'radio') => (
     <button key={label} type="button" className="mk-option" role={type} aria-checked={on} onClick={onClick}>
@@ -46,7 +46,7 @@ export default function Match() {
         <h1 className="mk-h display">Find a coach who fits you, in about 90 seconds.</h1>
         <p className="lead">6 quick questions, no sign-up. Your answers are only used to suggest coaches.</p>
         <div className="btn-row"><button className="mk-btn" onClick={() => setStep(1)}>Start <Icon name="arrow" className="mk-flip" /></button></div>
-        <p className="mk-cap" style={{ marginBlockStart: 24 }}>Looking for coaching for your team? <Link href="/for-business#consultation">Talk to us</Link> · Are you a coach? <Link href="/become-a-coach">Join Mumkin</Link></p>
+        <p className="mk-cap" style={{ marginBlockStart: 24 }}>Looking for coaching for your team? <Link href="/talk">Talk to us</Link> · Are you a coach? <Link href="/become-a-coach">Join Mumkin</Link></p>
       </div>
     );
   }

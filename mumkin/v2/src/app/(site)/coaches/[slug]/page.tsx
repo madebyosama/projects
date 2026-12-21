@@ -5,6 +5,7 @@ import { coaches, getCoach } from '@/content/coaches';
 import { areas } from '@/content/areas';
 import { books, courses, quotes } from '@/content/library';
 import Icon from '@/components/Icon';
+import SlotPicker from '@/components/SlotPicker';
 import Video from '@/components/Video';
 import Shorts, { shortsFor } from '@/components/Shorts';
 import Carousel from '@/components/Carousel';
@@ -46,7 +47,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
               </div>
               <div style={{ marginBlockStart: 12 }}><CoachFacts coach={c} /></div>
               <div className="btn-row" style={{ marginBlockStart: 24 }}>
-                <Link className="mk-btn" href="/for-business#consultation">Bring {first} to your team <Icon name="arrow" className="mk-flip" /></Link>
+                <Link className="mk-btn" href="/talk">Bring {first} to your team <Icon name="arrow" className="mk-flip" /></Link>
               </div>
             </div>
           </div>
@@ -65,7 +66,7 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
       </div>
 
       <div className="wrap section" style={{ paddingBlockStart: 'var(--space-12)' }}>
-        <div className="profile-body solo">
+        <div className="profile-body">
           <div>
             <section id="about" className="prose">
               <h2 className="mk-h h2">About {first}</h2>
@@ -142,6 +143,9 @@ export default async function CoachPage({ params }: { params: Promise<{ slug: st
               </section>
             )}
           </div>
+          <aside className="book-panel" id="book" aria-label="Book a session">
+            <SlotPicker slug={c.slug} />
+          </aside>
         </div>
       </div>
 

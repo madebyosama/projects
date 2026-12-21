@@ -7,7 +7,8 @@ import Video from '@/components/Video';
 import Shorts, { shortsFor } from '@/components/Shorts';
 import HeroExamples from '@/components/hero-examples';
 import { AreaTile, ClosingBand, CoachCard, Cover, SectionHead } from '@/components/blocks';
-import SlotPicker from '@/components/SlotPicker';
+import { LogoLane, LovedBelief, LovedClose, LovedCoaches, LovedHero, LovedOpen, Numbers, ThreeWays } from '@/components/Loved';
+import TurningPoints from '@/components/TurningPoints';
 import Heard from '@/components/Heard';
 import { areas } from '@/content/areas';
 import { coachesIn, getCoach } from '@/content/coaches';
@@ -287,8 +288,6 @@ export default function Archive() {
       </>}
 
       {/* Moved off in the Dec 2026 simplification. */}
-      <Gone from="Home" name="Closing band: Let’s talk about your team" />
-      <ClosingBand title="Let’s talk about your team." text="One conversation with your HR or leadership team is where it starts." cta={['Talk to us', '/for-business#consultation']} />
       <Gone from="For Leaders" name="Programmes shaped around your goals (six boxes)" />
       <section className="section band" data-theme="navy">
         <div className="wrap">
@@ -298,6 +297,8 @@ export default function Archive() {
           </div>
         </div>
       </section>
+      <Gone from="Home" name="Closing band: Let’s talk about your team" />
+      <ClosingBand title="Let’s talk about your team." text="One conversation with your HR or leadership team is where it starts." cta={['Talk to us', '/for-business#consultation']} />
       <Gone from="For Leaders" name="From first call to measurable change (4 steps)" />
       <section className="section">
         <div className="wrap">
@@ -355,10 +356,6 @@ export default function Archive() {
                 <a className="mk-btn" href="#book">Book an intro call <Icon name="arrow" className="mk-flip" /></a>
                 <span className="mk-from">Sessions from<b>PKR 00,000</b></span>
               </div>
-      <Gone from="Coach profile" name="Availability and booking panel" />
-          <aside className="book-panel" aria-label="Book a session">
-            <SlotPicker slug={featured[0].slug} />
-          </aside>
       <Gone from="Coach profile" name="More coaches like this coach" />
       <section className="section sky">
         <div className="wrap">
@@ -450,6 +447,41 @@ export default function Archive() {
           <div className="bk-hero-cover bk-fan" aria-hidden="true">{[books[1], books[2], b].map((b) => <Link key={b.slug} href={`/books/${b.slug}`} tabIndex={-1}><Cover b={b} /></Link>)}</div>
         </div>
       </section>
+      <Gone from="Book page" name="About the author (coach photo, bio, other books)" />
+      {(() => {
+        const author = featured[2], more = books.filter((x) => x.authorSlug === author.slug);
+        return (
+          <section className="section sky">
+            <div className="wrap author-grid">
+              <Link href={`/coaches/${author.slug}`} className="author-photo" tabIndex={-1} aria-hidden="true"><img src={author.photo} alt="" /></Link>
+              <div>
+                <h2 className="mk-h h2">{author.name}</h2>
+                <p className="lead">{author.bio.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</p>
+                {more.length > 0 && <p className="mk-muted">Also by {author.name.split(' ')[0]}: {more.map((x, i) => <span key={x.slug}>{i ? ', ' : ''}<Link href={`/books/${x.slug}`}>{x.title}</Link></span>)}</p>}
+                <Link className="arrow-link" href={`/coaches/${author.slug}`}>About {author.name.split(' ')[0]} <Icon name="arrow" className="mk-flip" /></Link>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+      <Gone from="research/Loved" name="Hero: Great leaders are coached." />
+      <LovedHero />
+      <Gone from="research/Loved" name="Moving logo lane" />
+      <LogoLane />
+      <Gone from="research/Loved" name="Leaders call us at a turning point." />
+      <TurningPoints title="Leaders call us at a turning point." />
+      <Gone from="research/Loved" name="Three ways to work with us." />
+      <ThreeWays />
+      <Gone from="research/Loved" name="Belief statement" />
+      <LovedBelief />
+      <Gone from="research/Loved" name="Meet three of our coaches" />
+      <LovedCoaches />
+      <Gone from="research/Loved" name="Mumkin in numbers" />
+      <Numbers />
+      <Gone from="research/Loved" name="We also teach in the open." />
+      <LovedOpen />
+      <Gone from="research/Loved" name="Closing: Talk to a coach." />
+      <LovedClose />
     </>
   );
 }

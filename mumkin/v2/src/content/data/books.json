@@ -34,7 +34,8 @@
       "Paperback",
       "Kindle"
     ],
-    "teasers": []
+    "teasers": [],
+    "board": "#0d2038"
   },
   {
     "slug": "beyond-coaching",
@@ -64,7 +65,8 @@
     "teasers": [
       "Fx-P6T8Ehcc",
       "5CcmVGXVOeo"
-    ]
+    ],
+    "board": "#5e5340"
   },
   {
     "slug": "distracted",
@@ -94,7 +96,8 @@
     "teasers": [
       "ZOHZJ2Lr0mQ",
       "XbGW0LWlJEA"
-    ]
+    ],
+    "board": "#b3a81c"
   },
   {
     "slug": "andar-ki-dastak",
@@ -126,7 +129,8 @@
     "teasers": [
       "fU6cf954iTs",
       "gMola2cDalI"
-    ]
+    ],
+    "board": "#4f625a"
   },
   {
     "slug": "tarbiyat-ke-jadeed-usloob",
@@ -157,6 +161,7 @@
     "teasers": [
       "LyBzWYc6otA",
       "Q9IAg3iq1ro"
-    ]
+    ],
+    "board": "#8f7d63"
   }
 ]

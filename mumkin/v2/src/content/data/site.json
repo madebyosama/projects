@@ -38,18 +38,12 @@
       "href": "/for-business"
     },
     {
-      "label": "Coaching",
-      "href": "/workshops",
-      "children": [
-        {
-          "label": "Workshops",
-          "href": "/workshops"
-        },
-        {
-          "label": "Books",
-          "href": "/books"
-        }
-      ]
+      "label": "Workshops",
+      "href": "/workshops"
+    },
+    {
+      "label": "Books",
+      "href": "/books"
     },
     {
       "label": "About",
@@ -87,7 +81,7 @@
         },
         {
           "label": "Request a consultation",
-          "href": "/for-business#consultation"
+          "href": "/talk"
         }
       ]
     },

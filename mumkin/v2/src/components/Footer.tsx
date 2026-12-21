@@ -33,11 +33,10 @@ export default function Footer() {
         </div>
         <div className="bottom">
           {/* shortcut: year is static because Next 16 blocks new Date() in prerendered pages; move to the site global with the CMS */}
-          <span>© 2026 Mumkin · Islamabad · Riyadh</span>
+          <span>© 2026 Mumkin</span>
           <span className="legal">
             <Link href="/privacy">Privacy policy</Link>
             <Link href="/terms">Terms</Link>
-            <Link href="/refunds">Booking and refund policy</Link>
           </span>
         </div>
       </div>

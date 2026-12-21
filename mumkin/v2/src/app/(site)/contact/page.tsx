@@ -15,7 +15,7 @@ export default function Contact() {
     <>
       <PageHero title="Let’s talk." text="Not sure where to start, or have a question before you book? Send us a message and a real person will reply.">
         <div className="card-grid mt-8">
-          {[['search', 'Looking for a coach?', 'Find my coach', '/match'], ['briefcase', 'For your organisation?', 'Request a consultation', '/for-business#consultation'], ['users', 'Want to join us?', 'Apply to join', '/become-a-coach']].map(([ic, q, l, h]) => (
+          {[['search', 'Looking for a coach?', 'Find my coach', '/match'], ['briefcase', 'For your organisation?', 'Request a consultation', '/talk'], ['users', 'Want to join us?', 'Apply to join', '/become-a-coach']].map(([ic, q, l, h]) => (
             <Link key={h} href={h} className="card" style={{ textDecoration: 'none', display: 'flex', gap: 16, alignItems: 'center' }}>
               <span className="ic" style={{ margin: 0, background: 'var(--surface-sky)' }}><Icon name={ic} /></span>
               <span><span className="mk-muted" style={{ display: 'block', fontSize: 14 }}>{q}</span><b className="arrow-link">{l} <Icon name="arrow" className="mk-flip" /></b></span>

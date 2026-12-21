@@ -32,7 +32,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             <p className="lead">{a.line}</p>
             <div className="btn-row">
               {a.forBusiness
-                ? <Link className="mk-btn" href="/for-business#consultation">Request a consultation <Icon name="arrow" className="mk-flip" /></Link>
+                ? <Link className="mk-btn" href="/talk">Request a consultation <Icon name="arrow" className="mk-flip" /></Link>
                 : <a className="mk-btn" href="#coaches">Book an intro call <Icon name="arrow" className="mk-flip" /></a>}
             </div>
           </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import { ClosingBand, Cover } from '@/components/blocks';
 import Video from '@/components/Video';
-import { courses, history, when } from '@/content/library';
+import { books, courses, history, when } from '@/content/library';
 import { getCoach } from '@/content/coaches';
 
 export const metadata: Metadata = {
@@ -38,7 +39,8 @@ export default function Courses() {
             </div>
             {/* shortcut: PREVIEW ONLY, these are not Mumkin clients. Replace with organisations that have agreed to be shown before anything goes public. The logo files are git-ignored. */}
             <ul className="ws-hero-logos" aria-label="Organisations we have run workshops for">
-              {[['engro.png', 'Engro'], ['meezan.png', 'Meezan Bank'], ['pso.png', 'PSO'], ['ke.png', 'K-Electric'], ['systems.svg', 'Systems'], ['pia.svg', 'PIA']].map(([f, n]) => <li key={f}><img src={`/images/sample-logos/${f}`} alt={n} /></li>)}
+              <li><img src="/images/sample-logos/logo1.svg" alt="Elm" /></li>
+            <li><img src="/images/sample-logos/comsats.png" alt="COMSATS University Islamabad" /></li>
             </ul>
           </div>
         </div>
@@ -47,14 +49,15 @@ export default function Courses() {
         <div className="wrap">
           <div className="learn-grid">
             {courses.map((c) => (
-              <Link key={c.slug} href={`/workshops/${c.slug}`} className="learn-card">
+              <Link key={c.slug} href={`/workshops/${c.slug}#dates`} className="learn-card ws-card">
                 <div className="media"><img className="mk-art photo" src={c.image} alt="" /></div>
                 <div className="body">
-                  <span className="kind">4 Saturdays · Live online · Certificate</span>
+                  <span className="ws-card-name">{c.title}</span>
                   <h3>{c.heading}</h3>
-                  <p><b style={{ color: 'var(--ink)' }}>For:</b> {c.forWho}</p>
-                  <span className="mk-cap">Next start: dates coming soon</span>
-                  <span className="arrow-link" style={{ marginBlockStart: 8 }}>See what’s included <Icon name="arrow" className="mk-flip" /></span>
+                  <div className="ws-card-book">
+                    <span><b>Next group: dates soon</b>4 Saturdays · Live online</span>
+                    <span className="mk-btn sm">Reserve a seat</span>
+                  </div>
                 </div>
               </Link>
             ))}
@@ -101,6 +104,18 @@ export default function Courses() {
           </ol>
         </div>
       </section>
+      <section className="section">
+        <div className="wrap h-books">
+          <div>
+            <h2 className="mk-h h2 h-title">We write down what we learn.</h2>
+            <p className="lead">Real coaching stories, from real sessions.</p>
+            <Link className="arrow-link" href="/books">All books <Icon name="arrow" className="mk-flip" /></Link>
+          </div>
+          <div className="h-shelf">{books.map((b) => <Link key={b.slug} href={`/books/${b.slug}`}><Cover b={b} /></Link>)}</div>
+        </div>
+      </section>
+
+      <ClosingBand title="Prefer one-to-one support?" text="A coach can help you put what you learn into practice." />
     </>
   );
 }
