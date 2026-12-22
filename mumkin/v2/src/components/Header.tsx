@@ -24,6 +24,9 @@ export default function Header() {
   // Fades run only once a page has settled, so a reload or a page change swaps the header instantly.
   const [readyPath, setReadyPath] = useState('');
   const ready = readyPath === path;
+  // Hidden while scrolling down, back on any scroll up.
+  const [away, setAway] = useState(false);
+  const lastY = useRef(0);
   useLayoutEffect(() => {
     const onScroll = () => {
       const h = document.querySelector('.site-header')?.clientHeight ?? 72;
@@ -36,6 +39,9 @@ export default function Header() {
       // Look at what is actually painted under the header (a sticky navy panel can sit there covered by the next panel).
       const under = document.elementsFromPoint(innerWidth / 2, h / 2).find((el) => !el.closest('.site-header, .site-menu, .cur'));
       const navy = !!under?.closest('[data-theme="navy"]');
+      const y = scrollY;
+      if (y !== lastY.current) setAway(y > h && y > lastY.current);
+      lastY.current = y;
       setTone(navy ? 'dark' : !below(hero) ? null : darkHero && (!band || below(band)) ? 'dark' : 'light');
     };
     onScroll();
@@ -70,7 +76,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site-header${tone === 'dark' ? ' over' : tone === 'light' ? ' over-light' : ' folded'}${onHero ? ' on-hero' : ''}${ready ? ' ready' : ''}`}>
+      <header className={`site-header${tone === 'dark' ? ' over' : tone === 'light' ? ' over-light' : ' folded'}${onHero ? ' on-hero' : ''}${ready ? ' ready' : ''}${away ? ' away' : ''}`}>
         <div className="mk-header wrap">
           <Link href="/" className="brand" aria-label="Mumkin home">
             <img src={tone === 'dark' ? '/images/mumkin-logo-white.png' : '/images/mumkin-logo.png'} alt="Mumkin" className="logo" width={124} height={40} />

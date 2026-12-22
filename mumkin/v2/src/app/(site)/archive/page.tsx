@@ -386,6 +386,8 @@ export default function Archive() {
           </div>
         </div>
       </section>
+      <Gone from="Home" name="Three ways to work with us, no heading (second section under the hero)" />
+      <ThreeWays title={false} />
       <Gone from="Home" name="Bring Mumkin in. Three ways we work with you." />
       <section className="section">
         <div className="wrap">

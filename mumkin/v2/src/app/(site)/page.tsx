@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { ClosingBand } from '@/components/blocks';
-import { LogoLane, Numbers, ThreeWays } from '@/components/Loved';
+import { LogoLane, Numbers } from '@/components/Loved';
 import Testimonials from '@/components/Testimonials';
 // Hero concepts A–D are saved in components/hero-examples and hidden; uncomment this import and <HeroExamples /> below to show them again.
 // import HeroExamples from '@/components/hero-examples';
@@ -25,8 +25,6 @@ export default function Home() {
         <LogoLane white />
       </section>
 
-
-      <ThreeWays title={false} />
 
       <section className="section band" data-theme="navy" aria-labelledby="h-org">
         <div className="wrap band-grid">

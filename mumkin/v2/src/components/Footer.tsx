@@ -49,7 +49,6 @@ export default function Footer() {
 
 // Home only: the research/Loved footer. Big page links, the two ways to reach us, then one quiet line.
 function HomeFooter() {
-  const wa = `https://wa.me/${site.phone.replace(/\D/g, '')}`;
   return (
     <footer className="mk-footer home-foot">
       <div className="wrap">
@@ -63,7 +62,6 @@ function HomeFooter() {
           <div>
             <ul>
               <li><a href={`mailto:${site.email}`}><span><small>Email</small><b>{site.email}</b></span><Icon name="arrow" className="mk-flip" /></a></li>
-              <li><a href={wa} target="_blank" rel="noopener noreferrer"><span><small>WhatsApp</small><b>{site.phone}</b></span><Icon name="arrow" className="mk-flip" /></a></li>
             </ul>
           </div>
         </div>
